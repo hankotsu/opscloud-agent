@@ -1,0 +1,11 @@
+# 07b_agente_workflow_idempotente_corregido
+# Fecha: 2026-11-29 23:54:12 (America/Lima)
+# Comando: python -m orchestrator.cli "Investiga el respaldo de fs-gis-prod-01 y atiéndelo si no cumple."
+
+El respaldo de **fs-gis-prod-01** ya fue investigado y se creó un ticket existente (**TCK-42386341**, severidad P2). El problema es que el último intento de respaldo falló por timeout al crear el snapshot del volumen, y el último respaldo exitoso fue hace **47 horas** (superando el RPO de 24 horas). 
+
+Los operadores ya fueron notificados. Para avanzar, puedes revisar el ticket TCK-42386341 o pedir ayuda específica para resolver el fallo del snapshot.
+
+---
+tier=small modelo=us.amazon.nova-2-lite-v1:0 verificado=True escalado=False pasos=2 latencia_ms=6337.4 tokens={'input_tokens': 5639, 'output_tokens': 154}
+  [1] run_backup_investigation({"resource_id": "fs-gis-prod-01"}) ok=True err=None 2080.8ms
