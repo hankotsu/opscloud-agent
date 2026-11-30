@@ -1,0 +1,16 @@
+# 08_function_url_iam_costos
+# Fecha: 2026-11-29 23:52:31 (America/Lima)
+# Comando: $url = aws lambda get-function-url-config --function-name opscloud-dev-orchestrator --query FunctionUrl --output text
+  python scripts/ask_remote.py $url "¿Cuánto costó el ambiente PROD en noviembre de 2026?"
+
+El costo total del ambiente PROD en noviembre de 2026 fue **$7,671.44 USD**.
+
+Desglose por servicio:
+- **Database**: $3,524.97 USD (45.9%)
+- **File Storage**: $1,921.40 USD (25%)
+- **Compute**: $1,891.56 USD (24.7%)
+- **Block Storage**: $203.90 USD (2.7%)
+- **Object Storage**: $80.32 USD (1%)
+- **Networking**: $49.28 USD (0.6%)
+
+verificado=True tier=small pasos=2 latencia=1410.0 ms

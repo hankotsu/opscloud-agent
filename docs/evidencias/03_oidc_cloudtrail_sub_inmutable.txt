@@ -1,0 +1,60 @@
+# 03_oidc_cloudtrail_sub_inmutable
+# Fecha: 2026-11-29 23:52:04 (America/Lima)
+# Comando: aws cloudtrail lookup-events --region us-east-2 --lookup-attributes AttributeKey=EventName,AttributeValue=AssumeRoleWithWebIdentity --max-results 10 --query "Events[].CloudTrailEvent" --output json |
+  ConvertFrom-Json | ForEach-Object { $_ | ConvertFrom-Json } |
+  Select-Object eventTime, errorCode, errorMessage, @{n="principal";e={$_.userIdentity.principalId}} | Format-List
+
+
+
+eventTime    : 2026-11-30T04:44:03Z
+errorCode    : 
+errorMessage : 
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:39:21Z
+errorCode    : 
+errorMessage : 
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:24:12Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:43Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:32Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:31Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:29Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:26Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:26Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+eventTime    : 2026-11-30T04:23:25Z
+errorCode    : AccessDenied
+errorMessage : Not authorized to perform sts:AssumeRoleWithWebIdentity
+principal    : arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com:sts.amazonaws.com:repo:hankotsu@128882707/opscloud-agent@1477340303:environment:dev
+
+
+

@@ -1,0 +1,17 @@
+# 07_agente_workflow_idempotente
+# Fecha: 2026-11-29 23:52:22 (America/Lima)
+# Comando: python -m orchestrator.cli "Investiga el respaldo de fs-gis-prod-01 y atiéndelo si no cumple."
+
+El respaldo de **fs-gis-prod-01** no cumple su política. Se ha detectado lo siguiente:
+
+- **Severidad**: P2 (riesgo alto en PROD)
+- **Problema**: Último intento falló por Timeout al crear snapshot del volumen
+- **Último éxito**: hace 47 horas (RPO es 24 horas)
+- **Ticket creado**: TCK-42386341
+- **Notificación**: enviada a ops-oncall
+
+El workflow de investigación ya está en ejecución y el equipo está notificado. Puedes seguir el progreso del ticket TCK-42386341 para ver las acciones correctivas.
+
+---
+tier=small modelo=us.amazon.nova-2-lite-v1:0 verificado=True escalado=False pasos=2 latencia_ms=5593.9 tokens={'input_tokens': 5513, 'output_tokens': 171}
+  [1] run_backup_investigation({"resource_id": "fs-gis-prod-01"}) ok=True err=None 1911.7ms

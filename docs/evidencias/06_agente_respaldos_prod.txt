@@ -1,0 +1,17 @@
+# 06_agente_respaldos_prod
+# Fecha: 2026-11-29 23:52:15 (America/Lima)
+# Comando: python -m orchestrator.cli "¿Qué recursos de PROD no cumplen su política de respaldo?"
+
+Hay **5 recursos de PROD que no cumplen su política de respaldo**:
+
+1. **bv-datalake-prod-03-boot** (Volumen de arranque): No tiene política de respaldo asignada.
+2. **db-portal-clientes-prod-01** (Base de datos): Último respaldo exitoso hace 88 h (RPO es 24 h).
+3. **fs-gis-prod-01** (Sistema de archivos): Último intento falló por timeout; último éxito hace 47 h (RPO es 24 h).
+4. **vol-datalake-prod-02-data** (Volumen de bloque): Último respaldo exitoso hace 101 h (RPO es 24 h).
+5. **vol-facturacion-prod-01-data** (Volumen de bloque): Último intento falló por timeout; último éxito hace 44 h (RPO es 24 h).
+
+¿Desea que investigue alguno de estos recursos en detalle o cree un ticket para alguno?
+
+---
+tier=small modelo=us.amazon.nova-2-lite-v1:0 verificado=True escalado=False pasos=2 latencia_ms=5466.1 tokens={'input_tokens': 6225, 'output_tokens': 253}
+  [1] get_backup_status({"only_non_compliant": true, "environment": "PROD"}) ok=True err=None 1387.7ms

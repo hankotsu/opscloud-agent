@@ -1,0 +1,11 @@
+# 05_smoke_test_nube
+# Fecha: 2026-11-29 23:52:08 (America/Lima)
+# Comando: gh run view 46355070754 --log | Select-String "get_inventory OK:|workflow OK:"
+
+
+deploy	Smoke test de las tools desplegadas	2026-11-30T04:45:07.2145118Z ^[[36;1mpython -c "import json; r=json.load(open('out.json')); assert r['ok'], r; print('get_inventory OK:', r['data']['total_matched'])"^[[0m
+deploy	Smoke test de las tools desplegadas	2026-11-30T04:45:07.2147745Z ^[[36;1mpython -c "import json; r=json.load(open('wf.json')); assert r['ok'], r; print('workflow OK:', r['data']['finding'], r['data']['execution']['mode'])"^[[0m
+deploy	Smoke test de las tools desplegadas	2026-11-30T04:45:08.5673407Z get_inventory OK: 53
+deploy	Smoke test de las tools desplegadas	2026-11-30T04:45:11.8139542Z workflow OK: COMPLIANT stepfunctions
+
+
