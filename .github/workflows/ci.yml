@@ -42,12 +42,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build --provenance=false -t opscloud-orchestrator:ci .
       - name: Trivy (falla con HIGH/CRITICAL corregibles)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: opscloud-orchestrator:ci
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image --severity HIGH,CRITICAL --ignore-unfixed \
+            --exit-code 1 --no-progress opscloud-orchestrator:ci
       - name: Smoke test del contenedor
         run: |
           docker run -d --name orch -p 8080:8080 -e OPSCLOUD_PROVIDER=mock opscloud-orchestrator:ci
