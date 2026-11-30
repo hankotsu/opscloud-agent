@@ -20,6 +20,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     OPSCLOUD_LOCAL_STORE=/tmp/opscloud_store.json \
     OPSCLOUD_LOCAL_OUTBOX=/tmp/opscloud_outbox.jsonl
 
+# Parches de seguridad del SO sobre la imagen base (cierra CVEs con fix disponible, p. ej. libzstd1)
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
+
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=builder /install /usr/local
