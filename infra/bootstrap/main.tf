@@ -1,8 +1,8 @@
-# Bootstrap (se aplica UNA vez, en local, con tus credenciales de administrador / AWS SSO):
-#   - Bucket S3 para el estado remoto de Terraform (versionado, cifrado, sin acceso público)
-#   - Proveedor OIDC de GitHub y rol de despliegue para GitHub Actions (sin claves de larga duración)
+# Bootstrap (se aplica UNA vez, en local, con tus credenciales de administrador):
+#   - Bucket S3 para el estado remoto de Terraform (versionado, cifrado, sin acceso publico)
+#   - Proveedor OIDC de GitHub y rol de despliegue para GitHub Actions (sin claves de larga duracion)
 #
-#   cd infra/bootstrap && terraform init && terraform apply -var 'github_repo=hankotsu/opscloud-agent'
+#   terraform apply -var 'github_repo=hankotsu/opscloud-agent' -var 'github_repo_immutable=hankotsu@128882707/opscloud-agent@1477340303'
 
 terraform {
   required_version = ">= 1.10.0"
@@ -31,6 +31,12 @@ variable "project" {
 variable "github_repo" {
   description = "owner/repo autorizado a desplegar (ej. hankotsu/opscloud-agent)."
   type        = string
+}
+
+variable "github_repo_immutable" {
+  description = "Prefijo inmutable del claim sub: owner@id/repo@id (gh api repos/<repo>/actions/oidc/customization/sub)."
+  type        = string
+  default     = ""
 }
 
 variable "create_oidc_provider" {
@@ -94,13 +100,16 @@ data "aws_iam_policy_document" "github_assume" {
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
-    # Solo la rama main y el environment "dev" del repositorio pueden asumir el rol.
+    # Solo la rama main y el environment "dev" pueden asumir el rol.
+    # Se aceptan ambos formatos del claim sub: clasico (owner/repo) e inmutable (owner@id/repo@id).
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
         "repo:${var.github_repo}:ref:refs/heads/main",
         "repo:${var.github_repo}:environment:dev",
+        "repo:${var.github_repo_immutable}:ref:refs/heads/main",
+        "repo:${var.github_repo_immutable}:environment:dev",
       ]
     }
   }
@@ -113,7 +122,6 @@ resource "aws_iam_role" "deploy" {
 }
 
 # Trade-off documentado (ADR-006): PowerUserAccess + IAM acotado al prefijo del proyecto.
-# Suficiente para un entorno académico; en producción se reemplaza por una política por servicio.
 resource "aws_iam_role_policy_attachment" "deploy_poweruser" {
   role       = aws_iam_role.deploy.name
   policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
@@ -132,7 +140,7 @@ resource "aws_iam_role_policy" "deploy_iam" {
         "iam:DeleteRolePolicy", "iam:GetRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies",
         "iam:ListInstanceProfilesForRole"
       ]
-      Resource = "arn:aws:iam::${local.account_id}:role/${var.project}-dev-*" # excluye este mismo rol (evita auto-escalamiento)
+      Resource = "arn:aws:iam::${local.account_id}:role/${var.project}-dev-*" # excluye este mismo rol
     }]
   })
 }
