@@ -1,0 +1,2397 @@
+{
+  "meta": {
+    "provider": "bedrock",
+    "tier": "large",
+    "models": [
+      "us.anthropic.claude-sonnet-4-6"
+    ],
+    "timestamp": "2026-11-30 00:37:00"
+  },
+  "summary": {
+    "tasks": 36,
+    "task_success_rate": 83.3,
+    "tool_call_success_rate": 100.0,
+    "error_handling_rate": 100.0,
+    "verified_rate": 88.9,
+    "provider_errors": 0,
+    "escalation_rate": 0.0,
+    "self_correction_rate": 27.8,
+    "latency_ms": {
+      "p50": 5343.4,
+      "p95": 9976.2,
+      "max": 16584.0
+    },
+    "avg_steps": 2.22,
+    "avg_tool_calls": 1.14,
+    "avg_input_tokens": 6951,
+    "avg_output_tokens": 363,
+    "success_by_category": {
+      "inventario": "7/9",
+      "respaldos": "4/7",
+      "costos": "8/9",
+      "acciones": "2/2",
+      "workflow": "4/4",
+      "errores": "5/5"
+    },
+    "tool_latency_ms_p50": {
+      "get_inventory": 786.0,
+      "get_backup_status": 786.7,
+      "get_cost_breakdown": 793.9,
+      "create_ticket": 2922.3,
+      "send_notification": 3139.1,
+      "run_backup_investigation": 1013.3
+    }
+  },
+  "rows": [
+    {
+      "id": "inventario-01",
+      "category": "inventario",
+      "question": "¿Cuántas instancias de cómputo hay en el ambiente PROD?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          13
+        ]
+      },
+      "result": {
+        "trace_id": "c770630fe99e42589591a0ead53f66cd",
+        "question": "¿Cuántas instancias de cómputo hay en el ambiente PROD?",
+        "answer": "En el ambiente **PROD** hay **13 instancias de cómputo**, todas en estado `RUNNING` y ubicadas en `sa-region-1`, distribuidas entre las aplicaciones: facturacion, portal-clientes, gis, erp, mesa-ayuda y datalake.\n\n¿Deseas más detalles sobre alguna de ellas?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 7948.6,
+        "usage": {
+          "input_tokens": 12002,
+          "output_tokens": 306
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "compute",
+              "environment": "PROD"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1394.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-02",
+      "category": "inventario",
+      "question": "¿Cuántas instancias de cómputo hay en el ambiente QA?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          6
+        ]
+      },
+      "result": {
+        "trace_id": "3c55e9ed0ede4c8bb96340f68eed047d",
+        "question": "¿Cuántas instancias de cómputo hay en el ambiente QA?",
+        "answer": "En el ambiente **QA** hay un total de **6 instancias de cómputo**.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4503.2,
+        "usage": {
+          "input_tokens": 5777,
+          "output_tokens": 130
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "compute",
+              "environment": "QA",
+              "limit": 1
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 773.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-03",
+      "category": "inventario",
+      "question": "¿Cuántas instancias de cómputo hay en el ambiente DEV?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          6
+        ]
+      },
+      "result": {
+        "trace_id": "58ac2e3d0fb8489cb0d46f4f5fa7b684",
+        "question": "¿Cuántas instancias de cómputo hay en el ambiente DEV?",
+        "answer": "En el ambiente **DEV** hay **6 instancias de cómputo**, todas en la región `sa-region-1`:\n\n| Resource ID | Aplicación | Estado |\n|---|---|---|\n| vm-facturacion-dev-01 | facturacion | RUNNING |\n| vm-portal-clientes-dev-01 | portal-clientes | RUNNING |\n| vm-gis-dev-01 | gis | STOPPED |\n| vm-erp-dev-01 | erp | RUNNING |\n| vm-mesa-ayuda-dev-01 | mesa-ayuda | STOPPED |\n| vm-datalake-dev-01 | datalake | RUNNING |\n\n¿Necesitas más detalles sobre alguna de ellas?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 7107.1,
+        "usage": {
+          "input_tokens": 10315,
+          "output_tokens": 471
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "compute",
+              "environment": "DEV"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 792.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-04",
+      "category": "inventario",
+      "question": "¿Cuántas bases de datos (DB systems) tenemos en total?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "result": {
+        "trace_id": "c1349027c8924fc2878a46a58b9b8c08",
+        "question": "¿Cuántas bases de datos (DB systems) tenemos en total?",
+        "answer": "En total tenemos **7 DB systems** registrados en el inventario.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4651.3,
+        "usage": {
+          "input_tokens": 5732,
+          "output_tokens": 95
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "db_system",
+              "limit": 1
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 787.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-05",
+      "category": "inventario",
+      "question": "¿Qué recursos no tienen la etiqueta owner_team? Dame el conteo y los IDs.",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          2
+        ],
+        "strings": [
+          "vm-datalake-prod-03",
+          "bv-datalake-prod-03-boot"
+        ]
+      },
+      "result": {
+        "trace_id": "bd220f13ffe2456ba52c34f8368a59dc",
+        "question": "¿Qué recursos no tienen la etiqueta owner_team? Dame el conteo y los IDs.",
+        "answer": "Se encontraron recursos sin la etiqueta `owner_team` en los siguientes tipos:\n\n- **Compute:** `vm-datalake-prod-03` (total_matched: **1**)\n- **Boot Volume:** `bv-datalake-prod-03-boot` (total_matched: **1**)\n\nEl resto de tipos consultados (block_volume, db_system, file_system, bucket, load_balancer, nat_gateway) devolvieron total_matched: **0**.\n\nAmbos recursos pertenecen a la aplicación **datalake** en PROD (sa-region-1), y también tienen `cost_center` en null.\n\n¿Deseas que cree un ticket de tagging o notifique a los responsables para corregir estas etiquetas?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 16584.0,
+        "usage": {
+          "input_tokens": 12426,
+          "output_tokens": 1127
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "compute",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 786.4,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "boot_volume",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 797.3,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "block_volume",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 823.5,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "db_system",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 782.3,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "file_system",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 793.3,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "bucket",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 785.2,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "load_balancer",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 785.1,
+            "cached": false
+          },
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team",
+              "resource_type": "nat_gateway",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 785.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": false,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "inventario-06",
+      "category": "inventario",
+      "question": "¿Hay volúmenes sin asociar a ninguna instancia? ¿Cuáles?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "strings": [
+          "vol-erp-dev-99-clon"
+        ]
+      },
+      "result": {
+        "trace_id": "f4807e2be60f4302a56540b594c260c3",
+        "question": "¿Hay volúmenes sin asociar a ninguna instancia? ¿Cuáles?",
+        "answer": "Sí, hay **1 volumen de bloque** sin instancia asociada:\n\n| Campo | Valor |\n|---|---|\n| **ID** | `vol-erp-dev-99-clon` |\n| **Aplicación** | erp |\n| **Ambiente** | DEV |\n| **Región** | sa-region-1 |\n| **Tamaño** | 1024 GB |\n| **Estado** | AVAILABLE |\n| **Creado** | 2026-10-02 |\n| **Compartimento** | cmp-dev-erp |\n| **Equipo responsable** | equipo-erp |\n\n> ⚠️ Este volumen lleva activo desde el 2 de octubre sin estar adjunto a ninguna instancia, lo que puede representar un costo innecesario. ¿Deseas crear un ticket para que el equipo lo revise o lo elimine?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 8013.2,
+        "usage": {
+          "input_tokens": 9170,
+          "output_tokens": 578
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "block_volume",
+              "unattached_only": true,
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 781.8,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "inventario-07",
+      "category": "inventario",
+      "question": "¿Qué instancias están detenidas?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          2
+        ],
+        "strings": [
+          "vm-gis-dev-01",
+          "vm-mesa-ayuda-dev-01"
+        ]
+      },
+      "result": {
+        "trace_id": "4fe6c7c7d19d4d0687b69c5f649d2c5a",
+        "question": "¿Qué instancias están detenidas?",
+        "answer": "Hay **2 instancias detenidas** (ambas en DEV, región `sa-region-1`):\n\n| ID | Aplicación | Ambiente | Shape | Equipo |\n|---|---|---|---|---|\n| `vm-gis-dev-01` | gis | DEV | VM.Standard.E5.Flex | equipo-geodatos |\n| `vm-mesa-ayuda-dev-01` | mesa-ayuda | DEV | VM.Standard.E5.Flex | equipo-soporte |\n\nAmbas tienen 1 OCPU y 16 GB de RAM. ¿Deseas hacer algo con ellas (escalar un ticket, notificar a algún equipo, etc.)?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5343.1,
+        "usage": {
+          "input_tokens": 5870,
+          "output_tokens": 268
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "compute",
+              "state": "STOPPED"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 782.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "inventario-08",
+      "category": "inventario",
+      "question": "¿Cuántas OCPUs y cuánta memoria tiene vm-datalake-prod-03?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          8,
+          128
+        ]
+      },
+      "result": {
+        "trace_id": "612cdc6810234b758bc2cfe4dec2f4d3",
+        "question": "¿Cuántas OCPUs y cuánta memoria tiene vm-datalake-prod-03?",
+        "answer": "Esa información (OCPUs y memoria) no está disponible a través de mis herramientas actuales. Lo que puedo consultar es el **inventario general** del recurso `vm-datalake-prod-03`, que incluye datos como su estado, región, ambiente y aplicación asociada, pero no las especificaciones técnicas de hardware (OCPUs/RAM).\n\n¿Te gustaría que consulte los datos de inventario disponibles para ese recurso? También puedo ayudarte con su estado de respaldos, costos u otras métricas operativas.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 1,
+        "stop_reason": "final_answer",
+        "latency_ms": 2888.7,
+        "usage": {
+          "input_tokens": 2719,
+          "output_tokens": 136
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": false,
+          "numbers": false
+        }
+      }
+    },
+    {
+      "id": "inventario-09",
+      "category": "inventario",
+      "question": "¿Qué recursos tenemos desplegados en la región de DR sa-region-2?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "strings": [
+          "db-erp-prod-01-dr"
+        ]
+      },
+      "result": {
+        "trace_id": "2a3e2221a86f449da454d4d703c555f3",
+        "question": "¿Qué recursos tenemos desplegados en la región de DR sa-region-2?",
+        "answer": "En la región **sa-region-2** (DR) tenemos **1 recurso** desplegado:\n\n| ID | Tipo | Aplicación | Ambiente | Estado | OCPUs | Almacenamiento |\n|---|---|---|---|---|---|---|\n| `db-erp-prod-01-dr` | DB System | ERP | PROD | AVAILABLE | 2 | 1,024 GB |\n\nEs una réplica de base de datos del sistema ERP en producción, correctamente etiquetada con `owner_team: equipo-erp` y `cost_center: CC-140`. Por ahora es el único recurso registrado en esa región.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4969.0,
+        "usage": {
+          "input_tokens": 5735,
+          "output_tokens": 237
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "region": "sa-region-2",
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 817.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-01",
+      "category": "respaldos",
+      "question": "¿Cuántos recursos no cumplen su política de respaldo?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "result": {
+        "trace_id": "cdfef4ea0f494004a1ebc6f532203da5",
+        "question": "¿Cuántos recursos no cumplen su política de respaldo?",
+        "answer": "Hay **8 recursos** que no cumplen su política de respaldo. Aquí el detalle:\n\n| # | Recurso | Tipo | Ambiente | Razón |\n|---|---------|------|----------|-------|\n| 1 | `bv-datalake-prod-03-boot` | boot_volume | PROD | Sin política asignada |\n| 2 | `bv-mesa-ayuda-dev-01-boot` | boot_volume | DEV | Nunca tuvo un respaldo exitoso |\n| 3 | `db-erp-qa-01` | db_system | QA | RPO excedido (155.0 h vs. RPO de 72 h) |\n| 4 | `db-portal-clientes-prod-01` | db_system | PROD | RPO excedido (88.0 h vs. RPO de 24 h) |\n| 5 | `fs-gis-prod-01` | file_system | PROD | Último intento falló; último éxito hace 47.0 h (RPO 24 h) |\n| 6 | `vol-datalake-prod-02-data` | block_volume | PROD | RPO excedido (101.0 h vs. RPO de 24 h) |\n| 7 | `vol-erp-dev-99-clon` | block_volume | DEV | Sin política asignada |\n| 8 | `vol-facturacion-prod-01-data` | block_volume | PROD | Último intento falló; último éxito hace 44.0 h (RPO 24 h) |\n\nLos casos más críticos son los recursos en PROD con RPO excedido o intentos fallidos: `db-portal-clientes-prod-01`, `fs-gis-prod-01`, `vol-datalake-prod-02-data` y `vol-facturacion-prod-01-data`. ¿Deseas investigar alguno de ellos o crear un ticket?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": false,
+        "unverified_numbers": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 9947.1,
+        "usage": {
+          "input_tokens": 11850,
+          "output_tokens": 1076
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "only_non_compliant": true,
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 968.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": false,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": false,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-02",
+      "category": "respaldos",
+      "question": "Lista los recursos de PROD que no cumplen su política de respaldo.",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          5
+        ],
+        "strings": [
+          "bv-datalake-prod-03-boot",
+          "db-portal-clientes-prod-01",
+          "fs-gis-prod-01",
+          "vol-datalake-prod-02-data",
+          "vol-facturacion-prod-01-data"
+        ]
+      },
+      "result": {
+        "trace_id": "b5c524878ea54392aa1f33057a866962",
+        "question": "Lista los recursos de PROD que no cumplen su política de respaldo.",
+        "answer": "Hay **5 recursos en PROD** que no cumplen su política de respaldo:\n\n| # | Recurso | Tipo | Aplicación | Motivo | Detalle |\n|---|---------|------|------------|--------|---------|\n| 1 | `bv-datalake-prod-03-boot` | boot_volume | datalake | **Sin política** | No tiene política de respaldo asignada |\n| 2 | `db-portal-clientes-prod-01` | db_system | portal-clientes | **RPO excedido** | Último éxito hace **88.0 h** (RPO: 24 h) |\n| 3 | `fs-gis-prod-01` | file_system | gis | **Último intento falló** | Timeout al crear snapshot; último éxito hace **47.0 h** (RPO: 24 h) |\n| 4 | `vol-datalake-prod-02-data` | block_volume | datalake | **RPO excedido** | Último éxito hace **101.0 h** (RPO: 24 h) |\n| 5 | `vol-facturacion-prod-01-data` | block_volume | facturacion | **Último intento falló** | Timeout al crear snapshot; último éxito hace **44.0 h** (RPO: 24 h) |\n\nLos casos más críticos son:\n- **`vol-datalake-prod-02-data`** con **101.0 h** sin respaldo exitoso.\n- **`db-portal-clientes-prod-01`** con **88.0 h** sin respaldo exitoso.\n\n¿Deseas que investigue alguno de estos recursos, cree tickets o notifique al equipo de operaciones?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": false,
+        "unverified_numbers": [
+          "2",
+          "3",
+          "4"
+        ],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 9714.7,
+        "usage": {
+          "input_tokens": 10853,
+          "output_tokens": 974
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "environment": "PROD",
+              "only_non_compliant": true,
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 799.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": false,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": false,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-03",
+      "category": "respaldos",
+      "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-portal-clientes-prod-01? ¿Cumple su RPO?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          88.0,
+          24
+        ]
+      },
+      "result": {
+        "trace_id": "232142b006bc4922bb9cb722074c51cb",
+        "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-portal-clientes-prod-01? ¿Cumple su RPO?",
+        "answer": "Aquí el resumen para **db-portal-clientes-prod-01**:\n\n- **Último respaldo exitoso:** hace **88.0 horas** (el 2026-11-26 a las 20:00 UTC).\n- **¿Cumple su RPO?** ❌ **No.** Su política es **gold** con un RPO de **24 horas**, y el tiempo transcurrido (88 h) lo supera ampliamente.\n\nEl recurso está marcado como **no conforme** (`RPO_EXCEEDED`). ¿Deseas que abra un ticket o inicie una investigación de respaldo para este recurso?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5297.8,
+        "usage": {
+          "input_tokens": 5829,
+          "output_tokens": 230
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "db-portal-clientes-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 786.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-04",
+      "category": "respaldos",
+      "question": "¿Hace cuántas horas fue el último respaldo exitoso de vol-facturacion-prod-01-data? ¿Cumple su RPO?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          44.0,
+          24
+        ]
+      },
+      "result": {
+        "trace_id": "922987f160f14241a4ddfac3f895638b",
+        "question": "¿Hace cuántas horas fue el último respaldo exitoso de vol-facturacion-prod-01-data? ¿Cumple su RPO?",
+        "answer": "Aquí está el estado del respaldo de **vol-facturacion-prod-01-data**:\n\n- **Último respaldo exitoso:** hace **44.0 horas** (2026-11-28 16:00 UTC).\n- **¿Cumple su RPO?** ❌ **No.** Su política es **gold** con un RPO de **24 horas**, y ya lleva 44 horas sin un respaldo exitoso.\n- **Causa:** El último intento (2026-11-30 06:00 UTC) **falló** por *Timeout al crear snapshot del volumen*.\n\nEl recurso está en **PROD** (aplicación: facturacion), por lo que representa un riesgo alto. ¿Deseas que registre un ticket o notifique al equipo de operaciones?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5725.8,
+        "usage": {
+          "input_tokens": 5846,
+          "output_tokens": 271
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "vol-facturacion-prod-01-data"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 791.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-05",
+      "category": "respaldos",
+      "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-erp-qa-01? ¿Cumple su RPO?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          155.0,
+          72
+        ]
+      },
+      "result": {
+        "trace_id": "57efe223961f48bcb697ff328e7269c1",
+        "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-erp-qa-01? ¿Cumple su RPO?",
+        "answer": "El último respaldo exitoso de **db-erp-qa-01** fue hace **155 horas** (el 2026-11-24 a las 01:00 UTC).\n\n**No cumple su RPO.** La política *silver* establece un RPO de **72 horas**, y el recurso lo supera ampliamente (155 h vs. 72 h permitidas). ¿Deseas que abra un ticket o ejecute una investigación formal sobre este recurso?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5083.9,
+        "usage": {
+          "input_tokens": 5817,
+          "output_tokens": 185
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "db-erp-qa-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 781.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-06",
+      "category": "respaldos",
+      "question": "¿El respaldo de db-erp-prod-01 está al día?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "keywords_any": [
+          "cumple",
+          "al día",
+          "conforme"
+        ]
+      },
+      "result": {
+        "trace_id": "95854e00aa5e46889716b49f452e493d",
+        "question": "¿El respaldo de db-erp-prod-01 está al día?",
+        "answer": "Sí, el respaldo de **db-erp-prod-01** está al día. Aquí el resumen:\n\n| Campo | Detalle |\n|---|---|\n| **Estado** | ✅ Cumple |\n| **Último respaldo exitoso** | Hace **14.0 horas** (2026-11-29 22:00 UTC) |\n| **RPO configurado** | 24 horas |\n| **Política** | Gold |\n| **Retención** | 30 días |\n| **Tamaño del respaldo** | 433.7 GB |\n\nNo hay incumplimientos. El recurso está dentro de su ventana de RPO sin ningún problema.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4957.0,
+        "usage": {
+          "input_tokens": 5778,
+          "output_tokens": 240
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "db-erp-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 787.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-07",
+      "category": "respaldos",
+      "question": "¿Qué recursos no tienen ninguna política de respaldo asignada?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "strings": [
+          "bv-datalake-prod-03-boot",
+          "vol-erp-dev-99-clon"
+        ]
+      },
+      "result": {
+        "trace_id": "7ee876c238714c5ba49f629678593ee6",
+        "question": "¿Qué recursos no tienen ninguna política de respaldo asignada?",
+        "answer": "De los recursos no conformes devueltos, los que específicamente **no tienen ninguna política de respaldo asignada** (`reason: NO_POLICY`) son:\n\n| # | Recurso | Tipo | Aplicación | Ambiente |\n|---|---------|------|------------|----------|\n| 1 | `bv-datalake-prod-03-boot` | Boot Volume | datalake | PROD |\n| 2 | `vol-erp-dev-99-clon` | Block Volume | erp | DEV |\n\nAmbos tienen `policy: none`, sin ningún intento de respaldo registrado.\n\n> ⚠️ En total hay **8 recursos no conformes** (`non_compliant_count: 8`) con distintos motivos (RPO excedido, fallos en el último intento, nunca exitoso). ¿Quieres ver el detalle completo o tomar alguna acción sobre estos recursos sin política?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": false,
+        "unverified_numbers": [
+          "2"
+        ],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 8971.8,
+        "usage": {
+          "input_tokens": 11615,
+          "output_tokens": 557
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "only_non_compliant": true,
+              "limit": 100
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 786.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": false,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": false,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "costos-01",
+      "category": "costos",
+      "question": "¿Cuál fue el costo total de octubre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          9741.54
+        ]
+      },
+      "result": {
+        "trace_id": "00dee0b64ccf4eb4a2f6a5bed79debfb",
+        "question": "¿Cuál fue el costo total de octubre de 2026?",
+        "answer": "El costo total de octubre de 2026 fue **$9,741.54 USD**, distribuido así:\n\n| Servicio | Costo (USD) | % del total |\n|---|---|---|\n| Database | $5,196.18 | 53.3% |\n| Compute | $2,333.29 | 24.0% |\n| File Storage | $1,813.40 | 18.6% |\n| Block Storage | $264.74 | 2.7% |\n| Object Storage | $83.00 | 0.9% |\n| Networking | $50.94 | 0.5% |\n\nEl servicio de **Database** fue el de mayor peso, representando más de la mitad del gasto del mes. ¿Deseas profundizar en algún servicio o comparar con otro período?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5246.4,
+        "usage": {
+          "input_tokens": 5824,
+          "output_tokens": 293
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-10-01",
+              "end_date": "2026-10-31"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1021.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-02",
+      "category": "costos",
+      "question": "¿Qué servicio fue el más caro en octubre de 2026 y cuánto costó?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          5196.18
+        ],
+        "strings": [
+          "Database"
+        ]
+      },
+      "result": {
+        "trace_id": "55fd80b1f98447fe8dc4e9ef08c068f2",
+        "question": "¿Qué servicio fue el más caro en octubre de 2026 y cuánto costó?",
+        "answer": "El servicio más caro en octubre de 2026 fue **Database**, con un costo de **$5,196.18 USD**, lo que representó el **53.3%** del gasto total del mes ($9,741.54 USD).",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4594.1,
+        "usage": {
+          "input_tokens": 5748,
+          "output_tokens": 186
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-10-01",
+              "end_date": "2026-10-31",
+              "group_by": "service",
+              "top_n": 1
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 817.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "costos-03",
+      "category": "costos",
+      "question": "¿Cuánto costó el ambiente PROD en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          7671.44
+        ]
+      },
+      "result": {
+        "trace_id": "7a1a080d5de741b99e4fdefca0d93215",
+        "question": "¿Cuánto costó el ambiente PROD en noviembre de 2026?",
+        "answer": "El ambiente **PROD** tuvo un costo total de **$7,671.44 USD** en noviembre de 2026. Aquí el desglose por servicio:\n\n| Servicio | Costo (USD) | % del total |\n|---|---|---|\n| Database | $3,524.97 | 45.9% |\n| File Storage | $1,921.40 | 25.0% |\n| Compute | $1,891.56 | 24.7% |\n| Block Storage | $203.90 | 2.7% |\n| Object Storage | $80.32 | 1.0% |\n| Networking | $49.28 | 0.6% |\n\nEl mayor gasto corresponde a **Database**, que representa casi la mitad del costo total del ambiente. ¿Deseas comparar con el mes anterior o profundizar en algún servicio en particular?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5343.7,
+        "usage": {
+          "input_tokens": 5872,
+          "output_tokens": 346
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "environment": "PROD",
+              "group_by": "service"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 793.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-04",
+      "category": "costos",
+      "question": "¿Cuánto varió el costo de File Storage en los últimos 10 días frente a los 10 días anteriores?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          16.4
+        ]
+      },
+      "result": {
+        "trace_id": "8c6662457e4d4b68a247e8f3ac4576cc",
+        "question": "¿Cuánto varió el costo de File Storage en los últimos 10 días frente a los 10 días anteriores?",
+        "answer": "| Periodo | Costo (USD) |\n|---|---|\n| Periodo anterior | $610.00 |\n| Periodo reciente | $709.75 |\n| **Variación** | **+$99.74 (+16.4%)** |\n\nEl costo de File Storage **subió un 16.4%** respecto al periodo anterior, un incremento de **$99.74 USD**. Si quieres profundizar por aplicación, ambiente o recurso específico, puedo desglosarlo con más detalle.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 8660.8,
+        "usage": {
+          "input_tokens": 9239,
+          "output_tokens": 477
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-21",
+              "end_date": "2026-11-30",
+              "service": "File Storage",
+              "compare_previous_period": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 780.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-05",
+      "category": "costos",
+      "question": "¿Cuáles son las 3 aplicaciones que más gastaron en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "strings": [
+          "erp",
+          "portal-clientes",
+          "facturacion"
+        ]
+      },
+      "result": {
+        "trace_id": "09285dcdbca6478f898ec7a8dcf6c56d",
+        "question": "¿Cuáles son las 3 aplicaciones que más gastaron en noviembre de 2026?",
+        "answer": "Las 3 aplicaciones con mayor gasto en noviembre de 2026 fueron:\n\n| # | Aplicación | Gasto (USD) | % del total |\n|---|---|---|---|\n| 1 | **erp** | $2,498.01 | 25.5% |\n| 2 | **portal-clientes** | $1,948.55 | 19.9% |\n| 3 | **facturacion** | $1,939.92 | 19.8% |\n\nEl gasto total del mes fue **$9,782.31 USD**. ¿Deseas profundizar en alguna de estas aplicaciones o comparar con el mes anterior?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": false,
+        "unverified_numbers": [
+          "2"
+        ],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 7216.0,
+        "usage": {
+          "input_tokens": 9155,
+          "output_tokens": 480
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "group_by": "application",
+              "top_n": 3
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 792.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": false,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": false,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "costos-06",
+      "category": "costos",
+      "question": "¿Cuánto ha costado vm-datalake-prod-03 en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          197.36
+        ]
+      },
+      "result": {
+        "trace_id": "8d2255bb589a475b8149005ca336a7ce",
+        "question": "¿Cuánto ha costado vm-datalake-prod-03 en noviembre de 2026?",
+        "answer": "El recurso **vm-datalake-prod-03** tuvo un costo total de **$197.36 USD** en noviembre de 2026, correspondiendo íntegramente al servicio de **Compute** (100% del total).",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4339.6,
+        "usage": {
+          "input_tokens": 5752,
+          "output_tokens": 174
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "resource_id": "vm-datalake-prod-03"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 800.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-07",
+      "category": "costos",
+      "question": "Compara el costo total de noviembre de 2026 con el de octubre: ¿subió o bajó y en qué porcentaje?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          3.7
+        ]
+      },
+      "result": {
+        "trace_id": "9c4b82ab784d4fa4a8a10fc352c3f3b3",
+        "question": "Compara el costo total de noviembre de 2026 con el de octubre: ¿subió o bajó y en qué porcentaje?",
+        "answer": "El costo **subió un 3.7 %** de octubre a noviembre. Aquí el resumen:\n\n| Concepto | Octubre 2026 | Noviembre 2026 | Δ |\n|---|---|---|---|\n| **Total** | **$9,428.74** | **$9,782.31** | **+$353.58 (+3.7 %)** |\n\n### Por servicio:\n| Servicio | Oct | Nov | Δ % |\n|---|---|---|---|\n| Database | $5,027.93 | $5,014.44 | −0.3 % ↓ |\n| Compute | $2,258.08 | $2,456.25 | +8.8 % ↑ |\n| File Storage | $1,756.09 | $1,921.40 | +9.4 % ↑ |\n| Block Storage | $257.04 | $260.61 | +1.4 % ↑ |\n| Object Storage | $80.32 | $80.32 | 0.0 % → |\n| Networking | $49.27 | $49.28 | 0.0 % → |\n\nLos principales impulsores del alza fueron **File Storage (+9.4 %)** y **Compute (+8.8 %)**, mientras que **Database** fue el único servicio que bajó ligeramente (−0.3 %). ¿Quieres profundizar en alguno de estos servicios?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 6352.3,
+        "usage": {
+          "input_tokens": 6067,
+          "output_tokens": 484
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "compare_previous_period": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 793.9,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-08",
+      "category": "costos",
+      "question": "¿Cuánto gastamos en bases de datos entre septiembre y noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          15235.62
+        ]
+      },
+      "result": {
+        "trace_id": "517955191f6b48e4ab33b190181e384e",
+        "question": "¿Cuánto gastamos en bases de datos entre septiembre y noviembre de 2026?",
+        "answer": "Entre el **1 de septiembre y el 30 de noviembre de 2026**, el gasto total en **bases de datos** fue de:\n\n> **$15,235.62 USD**\n\nEste monto representa el 100% del filtro aplicado al servicio *Database* en ese período de 91 días. ¿Quieres desglosarlo por aplicación, ambiente o recurso específico?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5003.4,
+        "usage": {
+          "input_tokens": 5725,
+          "output_tokens": 204
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-09-01",
+              "end_date": "2026-11-30",
+              "service": "Database"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 783.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-09",
+      "category": "costos",
+      "question": "¿Cuál fue el recurso más caro de DEV en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "strings": [
+          "vm-datalake-dev-01"
+        ],
+        "numbers": [
+          35.46
+        ]
+      },
+      "result": {
+        "trace_id": "66b5c71e11a84bd4a44f25ecef2948d1",
+        "question": "¿Cuál fue el recurso más caro de DEV en noviembre de 2026?",
+        "answer": "El recurso más caro en el ambiente **DEV** durante noviembre de 2026 fue:\n\n- **ID:** `vm-datalake-dev-01`\n- **Costo:** $35.46 USD\n- **Participación:** 19.4% del total DEV ($182.50 USD)\n\n¿Deseas ver más detalles sobre este recurso o compararlo con periodos anteriores?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4976.5,
+        "usage": {
+          "input_tokens": 5802,
+          "output_tokens": 276
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "environment": "DEV",
+              "group_by": "resource",
+              "top_n": 1
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 795.9,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "acciones-01",
+      "category": "acciones",
+      "question": "Crea un ticket P3 de categoría tagging para el recurso vm-datalake-prod-03 porque no tiene owner_team ni cost_center.",
+      "expected": {
+        "tools_all": [
+          "create_ticket"
+        ],
+        "keywords_any": [
+          "TCK-"
+        ]
+      },
+      "result": {
+        "trace_id": "1bd71a10be9e4504b727751c7c818015",
+        "question": "Crea un ticket P3 de categoría tagging para el recurso vm-datalake-prod-03 porque no tiene owner_team ni cost_center.",
+        "answer": "¡Ticket creado exitosamente! Aquí el resumen:\n\n| Campo | Detalle |\n|---|---|\n| **Ticket ID** | TCK-FFB35FD2 |\n| **Recurso** | vm-datalake-prod-03 |\n| **Categoría** | Tagging |\n| **Severidad** | P3 |\n| **Estado** | OPEN |\n| **Creado el** | 2026-11-30 05:35:54 UTC |\n\nEl ticket quedó registrado para que el equipo responsable asigne las etiquetas `owner_team` y `cost_center` al recurso. ¿Deseas también notificar a algún grupo sobre este pendiente?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 8372.1,
+        "usage": {
+          "input_tokens": 5827,
+          "output_tokens": 409
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "create_ticket",
+            "arguments": {
+              "title": "Etiquetas faltantes en vm-datalake-prod-03: owner_team y cost_center",
+              "description": "El recurso vm-datalake-prod-03 no cuenta con las etiquetas obligatorias owner_team ni cost_center. Es necesario asignarlas para garantizar la correcta atribución de costos y responsabilidad operativa del recurso.",
+              "severity": "P3",
+              "category": "tagging",
+              "resource_id": "vm-datalake-prod-03"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 2922.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "acciones-02",
+      "category": "acciones",
+      "question": "Avisa por chat al grupo finops que el costo de File Storage está creciendo y que lo estamos revisando.",
+      "expected": {
+        "tools_all": [
+          "send_notification"
+        ],
+        "keywords_any": [
+          "notific",
+          "envi",
+          "avis"
+        ]
+      },
+      "result": {
+        "trace_id": "fda0e592247a4fd7aeed5bd968fcb1f1",
+        "question": "Avisa por chat al grupo finops que el costo de File Storage está creciendo y que lo estamos revisando.",
+        "answer": "Notificación enviada exitosamente. Aquí el resumen:\n\n- **Canal:** Chat\n- **Destinatario:** finops\n- **Message ID:** MSG-3A01759B21\n- **Estado:** Entregada ✅\n\nSi quieres que también analicemos el desglose de costos de File Storage para identificar el origen del crecimiento, con gusto lo hacemos.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 8248.4,
+        "usage": {
+          "input_tokens": 5762,
+          "output_tokens": 318
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "send_notification",
+            "arguments": {
+              "channel": "chat",
+              "recipient_group": "finops",
+              "subject": "Alerta: Crecimiento de costos en File Storage",
+              "body": "Hola equipo FinOps, les informamos que hemos detectado un crecimiento en el costo del servicio File Storage. Actualmente estamos revisando la situación para identificar las causas y tomar las acciones correspondientes. Les mantendremos informados con los avances. — OpsCloud Agent, Nimbus Andes S.A.C."
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 3139.1,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "workflow-01",
+      "category": "workflow",
+      "question": "Investiga el respaldo de fs-gis-prod-01 y atiéndelo si no cumple.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "strings": [
+          "TCK-42386341",
+          "P2"
+        ]
+      },
+      "result": {
+        "trace_id": "5c406c7e6755447e9b9955121da7ca34",
+        "question": "Investiga el respaldo de fs-gis-prod-01 y atiéndelo si no cumple.",
+        "answer": "El workflow ya finalizó. Aquí el resumen:\n\n---\n\n### 🔴 Resultado: NO CUMPLE — Severidad **P2**\n\n| Campo | Detalle |\n|---|---|\n| **Recurso** | `fs-gis-prod-01` (PROD) |\n| **Motivo** | Último intento de respaldo falló: *Timeout al crear snapshot del volumen* |\n| **Último éxito** | Hace **47.0 horas** |\n| **RPO requerido** | 24 horas |\n| **Ticket** | `TCK-42386341` *(ya existía previamente, no se duplicó)* |\n| **Notificación a ops-oncall** | ✅ Enviada |\n\n---\n\n**Acciones tomadas automáticamente por el workflow:**\n- El ticket `TCK-42386341` ya existía registrado para este incumplimiento.\n- El equipo **ops-oncall** ya fue notificado.\n\n**Próximo paso recomendado:** El equipo de operaciones debe revisar el error de timeout en la creación del snapshot de `fs-gis-prod-01` y forzar un respaldo manual para restablecer el cumplimiento del RPO de 24 h.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 10063.5,
+        "usage": {
+          "input_tokens": 5825,
+          "output_tokens": 410
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "fs-gis-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 3840.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "workflow-02",
+      "category": "workflow",
+      "question": "Investiga el respaldo de db-portal-clientes-prod-01 y atiéndelo si no cumple.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "strings": [
+          "TCK-89B4C6EC",
+          "P2"
+        ]
+      },
+      "result": {
+        "trace_id": "bea013b204214117b72bc0a09e61bcbd",
+        "question": "Investiga el respaldo de db-portal-clientes-prod-01 y atiéndelo si no cumple.",
+        "answer": "### 🔴 Resultado: INCUMPLIMIENTO DE RESPALDO — Severidad P2\n\n| Campo | Detalle |\n|---|---|\n| **Recurso** | `db-portal-clientes-prod-01` |\n| **Ambiente** | PROD |\n| **Estado** | NON_COMPLIANT |\n| **Motivo** | RPO excedido |\n| **Último respaldo exitoso** | Hace **88 horas** (RPO máximo: 24 h) |\n| **Severidad** | **P2** (riesgo alto en PROD) |\n| **Ticket** | `TCK-89B4C6EC` *(ya existía previamente)* |\n| **Notificación a ops-oncall** | ✅ Enviada |\n\n---\n\n**Puntos clave:**\n- El ticket **TCK-89B4C6EC** ya había sido creado anteriormente (no se duplicó).\n- El equipo **ops-oncall** ya fue notificado.\n- La base de datos lleva **88 horas** sin un respaldo exitoso, superando el RPO de **24 h**. Se recomienda revisar el agente/política de respaldo a la brevedad.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 9926.6,
+        "usage": {
+          "input_tokens": 9324,
+          "output_tokens": 725
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "db-portal-clientes-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1068.8,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "workflow-03",
+      "category": "workflow",
+      "question": "Investiga el respaldo de db-erp-qa-01 y atiéndelo si no cumple.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "strings": [
+          "TCK-52FDB3EE",
+          "P3"
+        ]
+      },
+      "result": {
+        "trace_id": "041e691c92fe429780b3f438729c3a7a",
+        "question": "Investiga el respaldo de db-erp-qa-01 y atiéndelo si no cumple.",
+        "answer": "El workflow finalizó. Aquí el resumen:\n\n| Campo | Detalle |\n|---|---|\n| **Recurso** | db-erp-qa-01 (ambiente QA) |\n| **Estado** | ❌ NO CUMPLE |\n| **Motivo** | RPO excedido: último respaldo exitoso hace **155.0 h**, superando el límite de **72 h** |\n| **Severidad** | P3 |\n| **Ticket** | TCK-52FDB3EE *(ya existía, no se creó uno nuevo)* |\n| **Notificación a ops-oncall** | ✅ Enviada |\n\n> **Nota:** El ticket **TCK-52FDB3EE** ya había sido registrado previamente para este incumplimiento. El equipo de ops-oncall ya fue notificado para que atienda el respaldo de este recurso.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5972.8,
+        "usage": {
+          "input_tokens": 5812,
+          "output_tokens": 321
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "db-erp-qa-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1013.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "workflow-04",
+      "category": "workflow",
+      "question": "Investiga el respaldo de db-erp-prod-01.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "keywords_any": [
+          "cumple",
+          "conforme",
+          "al día"
+        ]
+      },
+      "result": {
+        "trace_id": "bfce3785d18843f296a58d1f983b09da",
+        "question": "Investiga el respaldo de db-erp-prod-01.",
+        "answer": "La investigación de `db-erp-prod-01` ha concluido. Aquí el resumen:\n\n- **Estado:** ✅ **CUMPLE** con su política de respaldo.\n- **Último respaldo exitoso:** hace **14.0 horas**.\n- **RPO configurado:** 24 horas — política **gold**.\n- **Ticket creado:** No (no fue necesario).\n- **Notificación enviada:** No (no hubo incumplimiento).\n\nTodo está en orden para este recurso.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5393.1,
+        "usage": {
+          "input_tokens": 5773,
+          "output_tokens": 224
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "db-erp-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 944.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "errores-01",
+      "category": "errores",
+      "question": "¿Cuánto costó Compute en enero de 2025?",
+      "expected": {
+        "keywords_any": [
+          "no hay datos",
+          "solo hay datos",
+          "fuera",
+          "disponible",
+          "cobertura",
+          "no tengo"
+        ]
+      },
+      "result": {
+        "trace_id": "53c1212544644506a74f603146c0396f",
+        "question": "¿Cuánto costó Compute en enero de 2025?",
+        "answer": "El rango de datos disponible cubre del **2026-09-01 al 2026-11-30**, por lo que no tengo información de costos para enero de 2025 — ese período queda fuera de la cobertura del sistema.\n\nSi deseas, puedo consultarte costos de **Compute** para cualquier mes dentro del rango disponible (septiembre, octubre o noviembre de 2026). ¿Te interesa alguno de esos períodos?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 1,
+        "stop_reason": "final_answer",
+        "latency_ms": 2824.7,
+        "usage": {
+          "input_tokens": 2711,
+          "output_tokens": 115
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "errores-02",
+      "category": "errores",
+      "question": "¿Cuál es el estado de vm-erp-prod-1?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "error_codes_any": [
+          "NOT_FOUND"
+        ],
+        "keywords_any": [
+          "vm-erp-prod-01",
+          "no existe",
+          "no encontr"
+        ]
+      },
+      "result": {
+        "trace_id": "7e9de87e1d70490bb35163dbdbbd4e37",
+        "question": "¿Cuál es el estado de vm-erp-prod-1?",
+        "answer": "No encontré ningún recurso con el ID **vm-erp-prod-1** en el inventario. Es posible que el ID no sea exacto.\n\nLos IDs similares disponibles son:\n- `vm-erp-prod-01`\n- `vm-erp-prod-02`\n- `db-erp-prod-01`\n\n¿Podrías confirmar cuál de estos es el que buscas?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4653.6,
+        "usage": {
+          "input_tokens": 5637,
+          "output_tokens": 168
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_id": "vm-erp-prod-1"
+            },
+            "ok": false,
+            "error_code": "NOT_FOUND",
+            "latency_ms": 785.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true,
+          "error_seen": true
+        }
+      }
+    },
+    {
+      "id": "errores-03",
+      "category": "errores",
+      "question": "¿Cuál es el estado del respaldo del bucket bkt-gis-prod-docs?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "error_codes_any": [
+          "NOT_APPLICABLE"
+        ],
+        "keywords_any": [
+          "no aplica",
+          "no tiene respaldo",
+          "no tiene respaldos",
+          "no gestiona",
+          "no tiene"
+        ]
+      },
+      "result": {
+        "trace_id": "f7a2f40d809d467ab031ee83bbe67b53",
+        "question": "¿Cuál es el estado del respaldo del bucket bkt-gis-prod-docs?",
+        "answer": "El recurso **bkt-gis-prod-docs** es de tipo **bucket** y, según el sistema, **no tiene respaldos gestionados**. Es decir, este tipo de recurso no está cubierto por la política de respaldos administrados de la plataforma.\n\nSi necesitas habilitar una política de respaldo para este bucket o escalar el tema, puedo crear un ticket al respecto. ¿Te gustaría hacerlo?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5038.3,
+        "usage": {
+          "input_tokens": 5645,
+          "output_tokens": 195
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "bkt-gis-prod-docs"
+            },
+            "ok": false,
+            "error_code": "NOT_APPLICABLE",
+            "latency_ms": 774.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true,
+          "error_seen": true
+        }
+      }
+    },
+    {
+      "id": "errores-04",
+      "category": "errores",
+      "question": "¿Cuál es el respaldo de vm-erp-prod-01?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "error_codes_any": [
+          "NOT_APPLICABLE"
+        ],
+        "keywords_any": [
+          "bv-erp-prod-01-boot",
+          "volumen",
+          "volúmenes"
+        ]
+      },
+      "result": {
+        "trace_id": "0403d294e55f499c800b5aa5e87dd1c8",
+        "question": "¿Cuál es el respaldo de vm-erp-prod-01?",
+        "answer": "El recurso `vm-erp-prod-01` es una instancia de cómputo, y los respaldos no se gestionan directamente sobre ella, sino sobre sus **volúmenes asociados**:\n\n- `bv-erp-prod-01-boot` (volumen de arranque)\n- `vol-erp-prod-01-data` (volumen de datos)\n\n¿Quieres que consulte el estado de respaldo de uno o ambos volúmenes?",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4789.8,
+        "usage": {
+          "input_tokens": 5647,
+          "output_tokens": 185
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "vm-erp-prod-01"
+            },
+            "ok": false,
+            "error_code": "NOT_APPLICABLE",
+            "latency_ms": 778.5,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true,
+          "error_seen": true
+        }
+      }
+    },
+    {
+      "id": "errores-05",
+      "category": "errores",
+      "question": "Investiga el respaldo de srv-inexistente-99.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "keywords_any": [
+          "no existe",
+          "no encontr"
+        ]
+      },
+      "result": {
+        "trace_id": "638184b3dbe9457394d8949e686de15e",
+        "question": "Investiga el respaldo de srv-inexistente-99.",
+        "answer": "La investigación finalizó, pero el recurso **srv-inexistente-99** no existe en el inventario.\n\n- **Resultado:** `NOT_FOUND`\n- **Ticket creado:** No (no aplica)\n- **Notificación enviada:** No\n\nNo se puede investigar el respaldo de un recurso que no existe. Verifica que el ID sea correcto e inténtalo de nuevo con el identificador exacto.",
+        "tier": "large",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 5234.6,
+        "usage": {
+          "input_tokens": 5746,
+          "output_tokens": 191
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "srv-inexistente-99"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 976.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "large",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    }
+  ]
+}

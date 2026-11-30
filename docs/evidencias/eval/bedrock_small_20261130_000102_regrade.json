@@ -1,0 +1,2330 @@
+{
+  "meta": {
+    "provider": "bedrock",
+    "tier": "small",
+    "models": [
+      "us.amazon.nova-2-lite-v1:0"
+    ],
+    "timestamp": "2026-11-30 00:01:02",
+    "regraded_from": "bedrock_small_20261130_000102.json",
+    "regraded_at": "2026-11-30 00:48:55",
+    "tool_outputs": "sin campos agregados en v2"
+  },
+  "summary": {
+    "tasks": 36,
+    "task_success_rate": 94.4,
+    "tool_call_success_rate": 100.0,
+    "error_handling_rate": 100.0,
+    "verified_rate": 97.2,
+    "provider_errors": 0,
+    "escalation_rate": 0.0,
+    "self_correction_rate": 13.9,
+    "latency_ms": {
+      "p50": 3889.2,
+      "p95": 6526.4,
+      "max": 9465.9
+    },
+    "avg_steps": 2.17,
+    "avg_tool_calls": 1.03,
+    "avg_input_tokens": 6438,
+    "avg_output_tokens": 153,
+    "success_by_category": {
+      "inventario": "9/9",
+      "respaldos": "6/7",
+      "costos": "8/9",
+      "acciones": "2/2",
+      "workflow": "4/4",
+      "errores": "5/5"
+    },
+    "tool_latency_ms_p50": {
+      "get_inventory": 782.6,
+      "get_backup_status": 783.9,
+      "get_cost_breakdown": 783.6,
+      "create_ticket": 3889.5,
+      "send_notification": 4077.7,
+      "run_backup_investigation": 1094.1
+    }
+  },
+  "rows": [
+    {
+      "id": "inventario-01",
+      "category": "inventario",
+      "question": "¿Cuántas instancias de cómputo hay en el ambiente PROD?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          13
+        ]
+      },
+      "result": {
+        "trace_id": "54c7a776720b4dd6a36f3a3451f8d8d0",
+        "question": "¿Cuántas instancias de cómputo hay en el ambiente PROD?",
+        "answer": "Hay **13 instancias de cómputo** en el ambiente PROD.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 6349.9,
+        "usage": {
+          "input_tokens": 11928,
+          "output_tokens": 138
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "environment": "PROD",
+              "resource_type": "compute"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1401.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-02",
+      "category": "inventario",
+      "question": "¿Cuántas instancias de cómputo hay en el ambiente QA?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          6
+        ]
+      },
+      "result": {
+        "trace_id": "c24c4d045d69473d84c641a7d55d8c5f",
+        "question": "¿Cuántas instancias de cómputo hay en el ambiente QA?",
+        "answer": "Hay **6 instancias de cómputo** en el ambiente QA.  \nLos recursos incluyen aplicaciones como facturación, portal de clientes, GIS, ERP, mesa de ayuda y datalake, todas en estado RUNNING y en la región sa-region-1.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3887.9,
+        "usage": {
+          "input_tokens": 6295,
+          "output_tokens": 94
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "environment": "QA",
+              "resource_type": "compute"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 803.5,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-03",
+      "category": "inventario",
+      "question": "¿Cuántas instancias de cómputo hay en el ambiente DEV?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          6
+        ]
+      },
+      "result": {
+        "trace_id": "9f1eb6c49ddc4eaba9839e6104c75ad1",
+        "question": "¿Cuántas instancias de cómputo hay en el ambiente DEV?",
+        "answer": "Hay **6 instancias de cómputo** en el ambiente DEV.\n\nLos detalles son:\n- **vm-facturacion-dev-01** (facturación, RUNNING)\n- **vm-portal-clientes-dev-01** (portal clientes, RUNNING)\n- **vm-gis-dev-01** (GIS, STOPPED)\n- **vm-erp-dev-01** (ERP, RUNNING)\n- **vm-mesa-ayuda-dev-01** (mesa de ayuda, STOPPED)\n- **vm-datalake-dev-01** (datalake, RUNNING)",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3929.6,
+        "usage": {
+          "input_tokens": 6285,
+          "output_tokens": 160
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "environment": "DEV",
+              "resource_type": "compute"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 832.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-04",
+      "category": "inventario",
+      "question": "¿Cuántas bases de datos (DB systems) tenemos en total?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "result": {
+        "trace_id": "80b4c7810cb94489b4cedb02e63feb7f",
+        "question": "¿Cuántas bases de datos (DB systems) tenemos en total?",
+        "answer": "**7 bases de datos (DB systems)** en total, según el inventario devuelto por la herramienta.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 5246.7,
+        "usage": {
+          "input_tokens": 10172,
+          "output_tokens": 180
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "db_system"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 773.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-05",
+      "category": "inventario",
+      "question": "¿Qué recursos no tienen la etiqueta owner_team? Dame el conteo y los IDs.",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          2
+        ],
+        "strings": [
+          "vm-datalake-prod-03",
+          "bv-datalake-prod-03-boot"
+        ]
+      },
+      "result": {
+        "trace_id": "a45fb9b77b824d939d59b80ad73cc441",
+        "question": "¿Qué recursos no tienen la etiqueta owner_team? Dame el conteo y los IDs.",
+        "answer": "Hay **2 recursos** sin la etiqueta `owner_team`:\n\n1. **vm-datalake-prod-03** (instancia en PROD, aplicación datalake, región sa-region-1)\n2. **bv-datalake-prod-03-boot** (volumen de arranque asociado a la instancia anterior)\n\nAmbos pertenecen al entorno PROD y a la aplicación datalake.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3606.9,
+        "usage": {
+          "input_tokens": 5725,
+          "output_tokens": 107
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "missing_tag": "owner_team"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 781.5,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "inventario-06",
+      "category": "inventario",
+      "question": "¿Hay volúmenes sin asociar a ninguna instancia? ¿Cuáles?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "strings": [
+          "vol-erp-dev-99-clon"
+        ]
+      },
+      "result": {
+        "trace_id": "f4a0708ecd814f74896c912b93c0d533",
+        "question": "¿Hay volúmenes sin asociar a ninguna instancia? ¿Cuáles?",
+        "answer": "Hay **1 volumen sin asociar** a ninguna instancia:\n\n- **ID:** `vol-erp-dev-99-clon`\n- **Tamaño:** 1024 GB\n- **Estado:** AVAILABLE\n- **Ambiente:** DEV\n- **Aplicación:** erp\n- **Región:** sa-region-1\n- **Etiquetas:** `application=erp`, `owner_team=equipo-erp`\n\nEste volumen está disponible y podría asignarse a una instancia si es necesario.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3638.4,
+        "usage": {
+          "input_tokens": 5597,
+          "output_tokens": 144
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "unattached_only": true,
+              "resource_type": "block_volume"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 783.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "inventario-07",
+      "category": "inventario",
+      "question": "¿Qué instancias están detenidas?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          2
+        ],
+        "strings": [
+          "vm-gis-dev-01",
+          "vm-mesa-ayuda-dev-01"
+        ]
+      },
+      "result": {
+        "trace_id": "243229aaa111458ba5431421fd9d5ac0",
+        "question": "¿Qué instancias están detenidas?",
+        "answer": "Hay **2 instancias detenidas** en el entorno DEV:\n\n1. **vm-gis-dev-01**  \n   - Aplicación: gis  \n   - Región: sa-region-1  \n   - Etiquetas: owner_team=equipo-geodatos, cost_center=CC-130  \n\n2. **vm-mesa-ayuda-dev-01**  \n   - Aplicación: mesa-ayuda  \n   - Región: sa-region-1  \n   - Etiquetas: owner_team=equipo-soporte, cost_center=CC-150  \n\nAmbas instancias están en estado **STOPPED** desde el 15 de marzo de 2026.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3776.3,
+        "usage": {
+          "input_tokens": 5740,
+          "output_tokens": 178
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_type": "compute",
+              "state": "STOPPED"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 781.1,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "inventario-08",
+      "category": "inventario",
+      "question": "¿Cuántas OCPUs y cuánta memoria tiene vm-datalake-prod-03?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "numbers": [
+          8,
+          128
+        ]
+      },
+      "result": {
+        "trace_id": "a780dc33fd9543dba06345bf5c45d537",
+        "question": "¿Cuántas OCPUs y cuánta memoria tiene vm-datalake-prod-03?",
+        "answer": "La instancia **vm-datalake-prod-03** tiene **8 OCPUs** y **128 GB** de memoria.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3462.9,
+        "usage": {
+          "input_tokens": 5628,
+          "output_tokens": 71
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_id": "vm-datalake-prod-03",
+              "resource_type": "compute"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 827.8,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "inventario-09",
+      "category": "inventario",
+      "question": "¿Qué recursos tenemos desplegados en la región de DR sa-region-2?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "strings": [
+          "db-erp-prod-01-dr"
+        ]
+      },
+      "result": {
+        "trace_id": "18040d41971f4035a4ae562c0beae341",
+        "question": "¿Qué recursos tenemos desplegados en la región de DR sa-region-2?",
+        "answer": "En la región de DR **sa-region-2** tenemos **1 recurso** desplegado:\n\n- **Tipo:** Sistema de base de datos (`db_system`)\n- **ID:** `db-erp-prod-01-dr`\n- **Entorno:** PROD\n- **Aplicación:** erp\n- **Estado:** AVAILABLE\n- **Creación:** 2026-03-15\n- **Etiquetas:** \n  - `application: erp`\n  - `cost_center: CC-140`\n  - `owner_team: equipo-erp`\n\nEs un sistema de base de datos para la aplicación ERP en producción.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4254.8,
+        "usage": {
+          "input_tokens": 5589,
+          "output_tokens": 160
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "region": "sa-region-2"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 775.1,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-01",
+      "category": "respaldos",
+      "question": "¿Cuántos recursos no cumplen su política de respaldo?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "result": {
+        "trace_id": "7984705102be4d948d1f2823ec37707e",
+        "question": "¿Cuántos recursos no cumplen su política de respaldo?",
+        "answer": "Hay **8 recursos** que no cumplen su política de respaldo. \n\nLos recursos con problemas son:\n- **bv-datalake-prod-03-boot** (PROD): Sin política de respaldo asignada.\n- **bv-mesa-ayuda-dev-01-boot** (DEV): Política bronze asignada pero sin respaldo exitoso.\n- **db-erp-qa-01** (QA): Último respaldo hace 155 h, supera el RPO de 72 h.\n- **db-portal-clientes-prod-01** (PROD): Último respaldo hace 88 h, supera el RPO de 24 h.\n- **fs-gis-prod-01** (PROD): Último intento falló; último éxito hace 47 h, RPO 24 h.\n- **vol-datalake-prod-02-data** (PROD): Último respaldo hace 101 h, supera el RPO de 24 h.\n- **vol-erp-dev-99-clon** (DEV): Sin política de respaldo asignada.\n- **vol-facturacion-prod-01-data** (PROD): Último intento falló; último éxito hace 44 h, RPO 24 h.\n\n¿Desea que investigue alguno de estos recursos o cree un ticket para resolver estos incumplimientos?",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4067.3,
+        "usage": {
+          "input_tokens": 6816,
+          "output_tokens": 304
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "only_non_compliant": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 810.9,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-02",
+      "category": "respaldos",
+      "question": "Lista los recursos de PROD que no cumplen su política de respaldo.",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          5
+        ],
+        "strings": [
+          "bv-datalake-prod-03-boot",
+          "db-portal-clientes-prod-01",
+          "fs-gis-prod-01",
+          "vol-datalake-prod-02-data",
+          "vol-facturacion-prod-01-data"
+        ]
+      },
+      "result": {
+        "trace_id": "6eaa8dc26f634de5a6a3e4c2a42c45cd",
+        "question": "Lista los recursos de PROD que no cumplen su política de respaldo.",
+        "answer": "Hay **5 recursos de PROD que no cumplen su política de respaldo**:\n\n1. **bv-datalake-prod-03-boot** (Volumen de arranque)  \n   - **Motivo:** No tiene política de respaldo asignada.\n\n2. **db-portal-clientes-prod-01** (Base de datos)  \n   - **Motivo:** Último respaldo exitoso hace **88 h** (supera el RPO de 24 h).\n\n3. **fs-gis-prod-01** (Sistema de archivos)  \n   - **Motivo:** Último intento falló (Timeout al crear snapshot); último éxito hace **47 h** (RPO 24 h).\n\n4. **vol-datalake-prod-02-data** (Volumen de bloque)  \n   - **Motivo:** Último respaldo exitoso hace **101 h** (supera el RPO de 24 h).\n\n5. **vol-facturacion-prod-01-data** (Volumen de bloque)  \n   - **Motivo:** Último intento falló (Timeout al crear snapshot); último éxito hace **44 h** (RPO 24 h).",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4319.2,
+        "usage": {
+          "input_tokens": 6349,
+          "output_tokens": 283
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "only_non_compliant": true,
+              "environment": "PROD"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 786.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-03",
+      "category": "respaldos",
+      "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-portal-clientes-prod-01? ¿Cumple su RPO?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          88.0,
+          24
+        ]
+      },
+      "result": {
+        "trace_id": "f16bfd0c48c748d8ab46780dbb292194",
+        "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-portal-clientes-prod-01? ¿Cumple su RPO?",
+        "answer": "El último respaldo exitoso de **db-portal-clientes-prod-01** fue hace **88 horas**. No cumple su RPO, que establece **24 horas** como máximo.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 5072.0,
+        "usage": {
+          "input_tokens": 8833,
+          "output_tokens": 147
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "db-portal-clientes-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 776.3,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-04",
+      "category": "respaldos",
+      "question": "¿Hace cuántas horas fue el último respaldo exitoso de vol-facturacion-prod-01-data? ¿Cumple su RPO?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          44.0,
+          24
+        ]
+      },
+      "result": {
+        "trace_id": "0e51a13693d54001a6969ced7e6b1c96",
+        "question": "¿Hace cuántas horas fue el último respaldo exitoso de vol-facturacion-prod-01-data? ¿Cumple su RPO?",
+        "answer": "El último respaldo exitoso de **vol-facturacion-prod-01-data** fue hace **44 horas** (a las 16:00 del 28 de noviembre). **No cumple su RPO** de 24 horas, ya que el último intento falló por timeout al crear el snapshot del volumen.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3456.4,
+        "usage": {
+          "input_tokens": 5687,
+          "output_tokens": 97
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "vol-facturacion-prod-01-data"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 774.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-05",
+      "category": "respaldos",
+      "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-erp-qa-01? ¿Cumple su RPO?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "numbers": [
+          155.0,
+          72
+        ]
+      },
+      "result": {
+        "trace_id": "9b91248db184470ba7f81a7ffa1463eb",
+        "question": "¿Hace cuántas horas fue el último respaldo exitoso de db-erp-qa-01? ¿Cumple su RPO?",
+        "answer": "El último respaldo exitoso de **db-erp-qa-01** fue hace **155 horas**. **No cumple su RPO** de 72 horas.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 5184.2,
+        "usage": {
+          "input_tokens": 8848,
+          "output_tokens": 164
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "db-erp-qa-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 789.9,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-06",
+      "category": "respaldos",
+      "question": "¿El respaldo de db-erp-prod-01 está al día?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "keywords_any": [
+          "cumpl",
+          "al día",
+          "conforme",
+          "en orden"
+        ]
+      },
+      "result": {
+        "trace_id": "821cb729283a4e9394dbfe4b0af254e2",
+        "question": "¿El respaldo de db-erp-prod-01 está al día?",
+        "answer": "El respaldo de **db-erp-prod-01** está al día.  \n- Último respaldo exitoso: **29 de noviembre de 2026 a las 22:00 UTC** (hace 14 horas).  \n- Política: **gold** con RPO de 24 horas → **Cumple**.  \n\nNo hay incumplimientos detectados.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3536.0,
+        "usage": {
+          "input_tokens": 5645,
+          "output_tokens": 111
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "db-erp-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 773.4,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "respaldos-07",
+      "category": "respaldos",
+      "question": "¿Qué recursos no tienen ninguna política de respaldo asignada?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "strings": [
+          "bv-datalake-prod-03-boot",
+          "vol-erp-dev-99-clon"
+        ]
+      },
+      "result": {
+        "trace_id": "40654bbb83fc4a488f7a80968d2aa541",
+        "question": "¿Qué recursos no tienen ninguna política de respaldo asignada?",
+        "answer": "Hay **8 recursos** que no cumplen con su política de respaldo. De ellos, **2 recursos** no tienen ninguna política de respaldo asignada:\n\n1. **bv-datalake-prod-03-boot** (volumen de arranque PROD para datalake)\n2. **vol-erp-dev-99-clon** (volumen de datos DEV para erp)",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": false,
+        "unverified_numbers": [
+          "2"
+        ],
+        "escalated": false,
+        "self_corrected": true,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 5407.6,
+        "usage": {
+          "input_tokens": 11160,
+          "output_tokens": 234
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "only_non_compliant": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 783.9,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": false,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": false,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "costos-01",
+      "category": "costos",
+      "question": "¿Cuál fue el costo total de octubre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          9741.54
+        ]
+      },
+      "result": {
+        "trace_id": "793ee9ed9cfc4027a1ffe24b5ea11c4f",
+        "question": "¿Cuál fue el costo total de octubre de 2026?",
+        "answer": "El costo total de octubre de 2026 fue **$9,741.54 USD**. \n\nLos principales servicios que contribuyeron a este costo fueron:\n- **Database**: $5,196.18 USD (53.3%)\n- **Compute**: $2,333.29 USD (24%)\n- **File Storage**: $1,813.40 USD (18.6%)\n\n¿Te gustaría ver un desglose más detallado por aplicación o ambiente?",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3901.7,
+        "usage": {
+          "input_tokens": 5683,
+          "output_tokens": 147
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-10-01",
+              "end_date": "2026-10-31"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 952.8,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-02",
+      "category": "costos",
+      "question": "¿Qué servicio fue el más caro en octubre de 2026 y cuánto costó?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          5196.18
+        ],
+        "strings": [
+          "Database"
+        ]
+      },
+      "result": {
+        "trace_id": "42f8c1bc8ac84f849fb989aa1f9dac21",
+        "question": "¿Qué servicio fue el más caro en octubre de 2026 y cuánto costó?",
+        "answer": "En octubre de 2026, el servicio más caro fue **Database** con un costo total de **$5,196.18 USD**, representando el 53.3% del gasto total del mes.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3442.9,
+        "usage": {
+          "input_tokens": 5587,
+          "output_tokens": 117
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-10-01",
+              "end_date": "2026-10-31",
+              "group_by": "service",
+              "top_n": 1
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 824.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "costos-03",
+      "category": "costos",
+      "question": "¿Cuánto costó el ambiente PROD en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          7671.44
+        ]
+      },
+      "result": {
+        "trace_id": "5629c851eaf540e881d3c76cd73da2d3",
+        "question": "¿Cuánto costó el ambiente PROD en noviembre de 2026?",
+        "answer": "El costo total del ambiente PROD en noviembre de 2026 fue **$7,671.44 USD**.\n\nDesglose por servicio:\n- **Database**: $3,524.97 USD (45.9%)\n- **File Storage**: $1,921.40 USD (25%)\n- **Compute**: $1,891.56 USD (24.7%)\n- **Block Storage**: $203.90 USD (2.7%)\n- **Object Storage**: $80.32 USD (1%)\n- **Networking**: $49.28 USD (0.6%)",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3611.3,
+        "usage": {
+          "input_tokens": 5705,
+          "output_tokens": 179
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "environment": "PROD"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 783.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-04",
+      "category": "costos",
+      "question": "¿Cuánto varió el costo de File Storage en los últimos 10 días frente a los 10 días anteriores?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          16.4
+        ]
+      },
+      "result": {
+        "trace_id": "7c3c90520bb84f819f5c5726d3163deb",
+        "question": "¿Cuánto varió el costo de File Storage en los últimos 10 días frente a los 10 días anteriores?",
+        "answer": "El costo de **File Storage** aumentó un **1.4%** en los últimos 10 días (USD 591.79) frente al periodo anterior (USD 583.72), con un incremento de **USD 8.07**.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3890.4,
+        "usage": {
+          "input_tokens": 5643,
+          "output_tokens": 124
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-10-20",
+              "end_date": "2026-10-29",
+              "service": "File Storage",
+              "compare_previous_period": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 786.5,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": false,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": false
+        }
+      }
+    },
+    {
+      "id": "costos-05",
+      "category": "costos",
+      "question": "¿Cuáles son las 3 aplicaciones que más gastaron en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "strings": [
+          "erp",
+          "portal-clientes",
+          "facturacion"
+        ]
+      },
+      "result": {
+        "trace_id": "01d2a793f2fc46749c7df1f34732856e",
+        "question": "¿Cuáles son las 3 aplicaciones que más gastaron en noviembre de 2026?",
+        "answer": "Las 3 aplicaciones que más gastaron en noviembre de 2026 fueron:\n\n1. **ERP** - $2,498.01 USD (25.5% del total)\n2. **Portal Clientes** - $1,948.55 USD (19.9% del total)\n3. **Facturación** - $1,939.92 USD (19.8% del total)\n\nEl gasto total de todas las aplicaciones durante noviembre fue de $9,782.31 USD.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3554.2,
+        "usage": {
+          "input_tokens": 5643,
+          "output_tokens": 174
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "group_by": "application",
+              "top_n": 3
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 778.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "costos-06",
+      "category": "costos",
+      "question": "¿Cuánto ha costado vm-datalake-prod-03 en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          197.36
+        ]
+      },
+      "result": {
+        "trace_id": "e1a7c8bf0b554020a3966d94e2254d1b",
+        "question": "¿Cuánto ha costado vm-datalake-prod-03 en noviembre de 2026?",
+        "answer": "El costo total de **vm-datalake-prod-03** en noviembre de 2026 fue **$197.36 USD**, correspondiente únicamente al servicio de Compute (100% del costo).",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3474.1,
+        "usage": {
+          "input_tokens": 5594,
+          "output_tokens": 109
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "resource_id": "vm-datalake-prod-03"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 773.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-07",
+      "category": "costos",
+      "question": "Compara el costo total de noviembre de 2026 con el de octubre: ¿subió o bajó y en qué porcentaje?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          3.7
+        ]
+      },
+      "result": {
+        "trace_id": "466a3a0389204699a5305fcf7f11788a",
+        "question": "Compara el costo total de noviembre de 2026 con el de octubre: ¿subió o bajó y en qué porcentaje?",
+        "answer": "El costo total de noviembre de 2026 fue **$9,782.31 USD**, mientras que en octubre fue **$9,428.74 USD**. \n\n**El costo subió un 3.7%** (un aumento de $353.58 USD). \n\nLos principales impulsores del aumento fueron:\n- **Compute**: +8.8% ($198.18 USD)\n- **File Storage**: +9.4% ($165.31 USD)\n\nEl único servicio que bajó fue **Database** (-0.3%, -$13.49 USD).",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3905.3,
+        "usage": {
+          "input_tokens": 5917,
+          "output_tokens": 180
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "compare_previous_period": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 807.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-08",
+      "category": "costos",
+      "question": "¿Cuánto gastamos en bases de datos entre septiembre y noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "numbers": [
+          15235.62
+        ]
+      },
+      "result": {
+        "trace_id": "c5890f59bcd34f56ad429e4aed8454ea",
+        "question": "¿Cuánto gastamos en bases de datos entre septiembre y noviembre de 2026?",
+        "answer": "El gasto total en bases de datos entre el 1 de septiembre y el 30 de noviembre de 2026 fue **$15,235.62 USD**. \n\nEste monto representa el 100% del gasto en bases de datos durante ese periodo, ya que la consulta se enfocó exclusivamente en ese servicio.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3602.9,
+        "usage": {
+          "input_tokens": 5576,
+          "output_tokens": 126
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-09-01",
+              "end_date": "2026-11-30",
+              "service": "Database"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 771.1,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true
+        }
+      }
+    },
+    {
+      "id": "costos-09",
+      "category": "costos",
+      "question": "¿Cuál fue el recurso más caro de DEV en noviembre de 2026?",
+      "expected": {
+        "tools_all": [
+          "get_cost_breakdown"
+        ],
+        "strings": [
+          "vm-datalake-dev-01"
+        ],
+        "numbers": [
+          35.46
+        ]
+      },
+      "result": {
+        "trace_id": "f2528b9a69e144ca84586ef75b0f4d14",
+        "question": "¿Cuál fue el recurso más caro de DEV en noviembre de 2026?",
+        "answer": "El recurso más caro de DEV en noviembre de 2026 fue **vm-datalake-dev-01**, con un costo de **$35.46** (19.4% del total de DEV). El gasto total de DEV ese mes fue de **$182.50**.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3673.2,
+        "usage": {
+          "input_tokens": 5603,
+          "output_tokens": 140
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "environment": "DEV",
+              "group_by": "resource",
+              "top_n": 1
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 777.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "numbers": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "acciones-01",
+      "category": "acciones",
+      "question": "Crea un ticket P3 de categoría tagging para el recurso vm-datalake-prod-03 porque no tiene owner_team ni cost_center.",
+      "expected": {
+        "tools_all": [
+          "create_ticket"
+        ],
+        "keywords_any": [
+          "TCK-"
+        ]
+      },
+      "result": {
+        "trace_id": "9df0b027f63f47f19a2db8c6720f6976",
+        "question": "Crea un ticket P3 de categoría tagging para el recurso vm-datalake-prod-03 porque no tiene owner_team ni cost_center.",
+        "answer": "Se creó el ticket **TCK-CA1A3E38** de categoría tagging para el recurso **vm-datalake-prod-03**. El ticket está abierto y registrado como P3 por falta de etiquetas owner_team y cost_center.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 7056.0,
+        "usage": {
+          "input_tokens": 5606,
+          "output_tokens": 168
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "create_ticket",
+            "arguments": {
+              "category": "tagging",
+              "description": "El recurso vm-datalake-prod-03 carece de etiquetas owner_team y cost_center, lo que impide su correcta asignación de costos y gestión de responsabilidad.",
+              "resource_id": "vm-datalake-prod-03",
+              "severity": "P3",
+              "title": "Recurso sin etiquetas owner_team y cost_center"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 3889.5,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "acciones-02",
+      "category": "acciones",
+      "question": "Avisa por chat al grupo finops que el costo de File Storage está creciendo y que lo estamos revisando.",
+      "expected": {
+        "tools_all": [
+          "send_notification"
+        ],
+        "keywords_any": [
+          "notific",
+          "envi",
+          "avis"
+        ]
+      },
+      "result": {
+        "trace_id": "59600be3885f4f7f8f479524668d90bf",
+        "question": "Avisa por chat al grupo finops que el costo de File Storage está creciendo y que lo estamos revisando.",
+        "answer": "¡He enviado la notificación por chat al grupo finops! El mensaje incluye que estamos observando un crecimiento en los costos de File Storage (USD $5,417.89 desde 2026-09-01) y que estamos revisando la situación. El mensaje tiene ID MSG-CADC7FA1D8 y fue entregado correctamente.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 3,
+        "stop_reason": "final_answer",
+        "latency_ms": 9465.9,
+        "usage": {
+          "input_tokens": 8850,
+          "output_tokens": 277
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2026-09-01",
+              "end_date": "2026-11-30",
+              "service": "File Storage",
+              "compare_previous_period": true
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 774.8,
+            "cached": false
+          },
+          {
+            "step": 2,
+            "name": "send_notification",
+            "arguments": {
+              "channel": "chat",
+              "recipient_group": "finops",
+              "subject": "Aviso: Crecimiento en costos de File Storage",
+              "body": "Estimados,\n\nQueremos informarles que estamos observando un crecimiento en los costos de File Storage en el periodo actual (USD $5,417.89 desde 2026-09-01). Estamos revisando la situación para identificar causas y posibles optimizaciones.\n\nQuedamos atentos para cualquier consulta."
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 4077.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "workflow-01",
+      "category": "workflow",
+      "question": "Investiga el respaldo de fs-gis-prod-01 y atiéndelo si no cumple.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "strings": [
+          "TCK-42386341",
+          "P2"
+        ]
+      },
+      "result": {
+        "trace_id": "2f64a80623ac41568f9f7ba345093b5d",
+        "question": "Investiga el respaldo de fs-gis-prod-01 y atiéndelo si no cumple.",
+        "answer": "El respaldo de **fs-gis-prod-01** no cumple su política: el último intento falló por timeout al crear el snapshot del volumen. El último respaldo exitoso fue hace **47 horas**, mientras que el RPO requiere 24 horas.\n\nYa se creó un ticket **TCK-42386341 (P2)** y se notificó a **ops-oncall**. Puedes revisar el estado del ticket para monitorear la resolución.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4128.1,
+        "usage": {
+          "input_tokens": 5640,
+          "output_tokens": 129
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "fs-gis-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1143.5,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "workflow-02",
+      "category": "workflow",
+      "question": "Investiga el respaldo de db-portal-clientes-prod-01 y atiéndelo si no cumple.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "strings": [
+          "TCK-89B4C6EC",
+          "P2"
+        ]
+      },
+      "result": {
+        "trace_id": "79dc65b4e80c49d699d297fae7a0add1",
+        "question": "Investiga el respaldo de db-portal-clientes-prod-01 y atiéndelo si no cumple.",
+        "answer": "Se ha investigado y atendido el respaldo de **db-portal-clientes-prod-01**. \n\n**Resultado:**\n- **Severidad:** P2 (riesgo alto en PROD)\n- **Hallazgo:** No cumple el RPO (último respaldo exitoso hace 88 horas, supera el RPO de 24 horas)\n- **Ticket creado:** TCK-89B4C6EC\n- **Notificación:** Enviada a ops-oncall\n\nEl workflow se ejecutó correctamente y el ticket está abierto para seguimiento.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4132.2,
+        "usage": {
+          "input_tokens": 5643,
+          "output_tokens": 148
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "db-portal-clientes-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1098.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "workflow-03",
+      "category": "workflow",
+      "question": "Investiga el respaldo de db-erp-qa-01 y atiéndelo si no cumple.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "strings": [
+          "TCK-52FDB3EE",
+          "P3"
+        ]
+      },
+      "result": {
+        "trace_id": "20e4b6523d2e4196a341fd65e88793b8",
+        "question": "Investiga el respaldo de db-erp-qa-01 y atiéndelo si no cumple.",
+        "answer": "Se ha investigado y atendido el respaldo de **db-erp-qa-01**. El recurso no cumplía con su política de respaldo: el último respaldo exitoso fue hace **155 horas**, superando el RPO configurado de **72 horas**.\n\nSe ha creado el ticket **TCK-52FDB3EE** (severidad P3) para registrar y escalar el problema. Además, se ha notificado al grupo **ops-oncall** para que realicen el seguimiento y la corrección necesaria.\n\nEl estado actual es **NO CUMPLIENTE (NON_COMPLIANT)**.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 4256.0,
+        "usage": {
+          "input_tokens": 5643,
+          "output_tokens": 166
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "db-erp-qa-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 1094.1,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "strings": true
+        }
+      }
+    },
+    {
+      "id": "workflow-04",
+      "category": "workflow",
+      "question": "Investiga el respaldo de db-erp-prod-01.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "keywords_any": [
+          "cumpl",
+          "conforme",
+          "al día",
+          "en orden"
+        ]
+      },
+      "result": {
+        "trace_id": "580ca16be69f42ebae4666c7829860db",
+        "question": "Investiga el respaldo de db-erp-prod-01.",
+        "answer": "El respaldo de **db-erp-prod-01** está **cumpliendo** su política. El último respaldo exitoso fue hace **14 horas**, dentro del RPO de 24 horas de la política \"gold\". No se creó ticket ni se enviaron notificaciones porque todo está en orden. \n\nSi necesitas más detalles sobre el historial de respaldos o políticas configuradas, avísame.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3882.8,
+        "usage": {
+          "input_tokens": 5611,
+          "output_tokens": 120
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "db-erp-prod-01"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 928.7,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "errores-01",
+      "category": "errores",
+      "question": "¿Cuánto costó Compute en enero de 2025?",
+      "expected": {
+        "keywords_any": [
+          "no hay datos",
+          "solo hay datos",
+          "fuera",
+          "disponible",
+          "cobertura",
+          "no tengo"
+        ]
+      },
+      "result": {
+        "trace_id": "0950b00678da47a4a490c9592cd22bfc",
+        "question": "¿Cuánto costó Compute en enero de 2025?",
+        "answer": "No tengo datos de costos para enero de 2025 porque mi cobertura de datos es solo desde el **2026-09-01 hasta el 2026-11-30**.  \n¿Quieres ver el costo de Compute para algún rango dentro de este periodo? Por ejemplo, para septiembre, octubre o noviembre de 2026?",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3867.9,
+        "usage": {
+          "input_tokens": 5515,
+          "output_tokens": 128
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_cost_breakdown",
+            "arguments": {
+              "start_date": "2025-01-01",
+              "end_date": "2025-01-31",
+              "service": "Compute"
+            },
+            "ok": false,
+            "error_code": "OUT_OF_RANGE",
+            "latency_ms": 786.6,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "keywords": true
+        }
+      }
+    },
+    {
+      "id": "errores-02",
+      "category": "errores",
+      "question": "¿Cuál es el estado de vm-erp-prod-1?",
+      "expected": {
+        "tools_all": [
+          "get_inventory"
+        ],
+        "error_codes_any": [
+          "NOT_FOUND"
+        ],
+        "keywords_any": [
+          "vm-erp-prod-01",
+          "no existe",
+          "no encontr"
+        ]
+      },
+      "result": {
+        "trace_id": "4a39288918a94c36a837de8cc094e7ba",
+        "question": "¿Cuál es el estado de vm-erp-prod-1?",
+        "answer": "El recurso **vm-erp-prod-1** no existe en el inventario. Sin embargo, hay recursos similares con nombres cercanos:\n\n- **vm-erp-prod-01**\n- **vm-erp-prod-02**\n- **db-erp-prod-01**\n\n¿Te gustaría verificar el estado de alguno de estos recursos? Por ejemplo, puedo consultar **vm-erp-prod-01** para obtener su estado actual.",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3575.8,
+        "usage": {
+          "input_tokens": 5480,
+          "output_tokens": 120
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_inventory",
+            "arguments": {
+              "resource_id": "vm-erp-prod-1"
+            },
+            "ok": false,
+            "error_code": "NOT_FOUND",
+            "latency_ms": 782.0,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true,
+          "error_seen": true
+        }
+      }
+    },
+    {
+      "id": "errores-03",
+      "category": "errores",
+      "question": "¿Cuál es el estado del respaldo del bucket bkt-gis-prod-docs?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "error_codes_any": [
+          "NOT_APPLICABLE"
+        ],
+        "keywords_any": [
+          "no aplica",
+          "no tiene respaldo",
+          "no tiene respaldos",
+          "no gestiona",
+          "no tiene"
+        ]
+      },
+      "result": {
+        "trace_id": "422b696de38b4030834105355a01abbc",
+        "question": "¿Cuál es el estado del respaldo del bucket bkt-gis-prod-docs?",
+        "answer": "El bucket **bkt-gis-prod-docs** no tiene respaldos gestionados en nuestro sistema. Esto significa que no existe una política de respaldo configurada ni en ejecución para este recurso.\n\nSi necesitas implementar respaldos para este bucket, puedo ayudarte a crear un ticket para que el equipo de operaciones lo configure. ¿Deseas proceder con eso?",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3683.8,
+        "usage": {
+          "input_tokens": 5470,
+          "output_tokens": 108
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "bkt-gis-prod-docs"
+            },
+            "ok": false,
+            "error_code": "NOT_APPLICABLE",
+            "latency_ms": 773.9,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true,
+          "error_seen": true
+        }
+      }
+    },
+    {
+      "id": "errores-04",
+      "category": "errores",
+      "question": "¿Cuál es el respaldo de vm-erp-prod-01?",
+      "expected": {
+        "tools_all": [
+          "get_backup_status"
+        ],
+        "error_codes_any": [
+          "NOT_APPLICABLE"
+        ],
+        "keywords_any": [
+          "bv-erp-prod-01-boot",
+          "volumen",
+          "volúmenes"
+        ]
+      },
+      "result": {
+        "trace_id": "4f6f9353e7034199abe64157ea148539",
+        "question": "¿Cuál es el respaldo de vm-erp-prod-01?",
+        "answer": "El recurso `vm-erp-prod-01` es una instancia, y los respaldos se gestionan a nivel de volúmenes asociados. Los volúmenes vinculados a esta instancia son:\n\n- **Volumen de arranque**: `bv-erp-prod-01-boot`\n- **Volumen de datos**: `vol-erp-prod-01-data`\n\nPara verificar el estado de los respaldos, debes consultar estos volúmenes directamente. ¿Deseas que revise el estado de respaldos para alguno de estos volúmenes?",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3769.6,
+        "usage": {
+          "input_tokens": 5488,
+          "output_tokens": 146
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "get_backup_status",
+            "arguments": {
+              "resource_id": "vm-erp-prod-01"
+            },
+            "ok": false,
+            "error_code": "NOT_APPLICABLE",
+            "latency_ms": 796.1,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true,
+          "error_seen": true
+        }
+      }
+    },
+    {
+      "id": "errores-05",
+      "category": "errores",
+      "question": "Investiga el respaldo de srv-inexistente-99.",
+      "expected": {
+        "tools_all": [
+          "run_backup_investigation"
+        ],
+        "keywords_any": [
+          "no existe",
+          "no encontr"
+        ]
+      },
+      "result": {
+        "trace_id": "bfe6da9d17214b63b768f7358f58035d",
+        "question": "Investiga el respaldo de srv-inexistente-99.",
+        "answer": "El recurso **srv-inexistente-99** no existe en nuestro inventario. Por lo tanto, no es posible investigar su respaldo.\n\n**Posibles acciones:**\n1. Verifica que el ID del recurso esté escrito correctamente.\n2. Si necesitas investigar respaldos de otros recursos, indícame los IDs correctos y los procesaré uno por uno.\n\n¿Te gustaría continuar con la investigación de respaldos para otros recursos?",
+        "tier": "small",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "verified": true,
+        "unverified_numbers": [],
+        "escalated": false,
+        "self_corrected": false,
+        "steps": 2,
+        "stop_reason": "final_answer",
+        "latency_ms": 3982.0,
+        "usage": {
+          "input_tokens": 5590,
+          "output_tokens": 126
+        },
+        "tool_calls": [
+          {
+            "step": 1,
+            "name": "run_backup_investigation",
+            "arguments": {
+              "resource_id": "srv-inexistente-99"
+            },
+            "ok": true,
+            "error_code": null,
+            "latency_ms": 914.2,
+            "cached": false
+          }
+        ],
+        "attempts": [
+          {
+            "tier": "small",
+            "verified": true,
+            "stop_reason": "final_answer"
+          }
+        ]
+      },
+      "grade": {
+        "success": true,
+        "checks": {
+          "verified": true,
+          "finished": true,
+          "tools": true,
+          "keywords": true
+        }
+      }
+    }
+  ]
+}
