@@ -26,3 +26,27 @@ def test_grader_success_and_failure():
     assert grade(task, ok)["success"] and not grade(task, bad)["success"]
     s = summarize([{**task, "result": ok.to_dict(), "grade": grade(task, ok)}])
     assert s["task_success_rate"] == 100.0 and s["tool_call_success_rate"] == 100.0
+
+
+def test_grader_normalizes_accents_case_and_hyphens():
+    task = {"id": "c", "category": "costos", "question": "q",
+            "expected": {"strings": ["portal-clientes", "facturacion"], "keywords_any": ["cumpl"]}}
+    r = result("1. **Portal Clientes** 2. **Facturación** — está cumpliendo", [])
+    assert grade(task, r)["success"]
+
+
+def test_regrade_reverifies_with_local_tools(tmp_path):
+    from eval.regrade import regrade_file
+
+    task = {"id": "respaldos-07", "category": "respaldos", "question": "¿Qué recursos no tienen política?",
+            "expected": {"tools_all": ["get_backup_status"], "strings": ["bv-datalake-prod-03-boot"]}}
+    answer = "| # | Recurso |\n|---|---|\n| 1 | bv-datalake-prod-03-boot |\n| 2 | vol-erp-dev-99-clon |"
+    call = ToolCallRecord(1, "get_backup_status", {"only_non_compliant": True}, True, None, 5.0)
+    res = result(answer, [call], verified=False)
+    row = {**task, "result": res.to_dict(), "grade": {"success": False, "checks": {"verified": False}}}
+    f = tmp_path / "run.json"
+    f.write_text(json.dumps({"meta": {"provider": "bedrock", "tier": "large", "models": ["m"], "timestamp": "t"},
+                             "summary": {"task_success_rate": 0.0, "verified_rate": 0.0}, "rows": [row]}),
+                 encoding="utf-8")
+    out = regrade_file(f, {task["id"]: task})
+    assert out["after"] == 100.0 and out["changes"] == [("respaldos-07", False, True)]

@@ -129,3 +129,8 @@ def test_unhandled_exception_maps_to_internal(monkeypatch):
     monkeypatch.setattr(get_inventory.dataset, "inventory", boom)
     res = get_inventory.handler({"environment": "PROD"})
     assert res["error"]["code"] == "INTERNAL" and res["error"]["retryable"] is True
+
+
+def test_backup_count_by_reason():
+    d = call("get_backup_status", {"only_non_compliant": True})["data"]
+    assert d["count_by_reason"]["NO_POLICY"] == 2 and sum(d["count_by_reason"].values()) == d["total_matched"]

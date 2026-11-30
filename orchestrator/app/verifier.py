@@ -19,6 +19,7 @@ _STRIP_PATTERNS = [
     rf"\b{_MONTHS}\s+(?:de\s+|del\s+)?\d{{4}}",  # noviembre de 2026
     r"\b\d{1,2}:\d{2}(?::\d{2})?\b",  # horas
     r"(?m)^\s*\d+[.)]\s",  # marcadores de lista numerada
+    r"(?m)^\s*\|\s*\d+\s*(?=\|)",  # columna de numeración de filas en tablas markdown (| 1 | ...)
     r"\b[A-Za-z]+[A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)+\b",  # identificadores: vm-erp-prod-01, TCK-1A2B
     r"\bP[1-4]\b",  # severidades
     r"\bRPO\b",

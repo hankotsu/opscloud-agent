@@ -75,7 +75,7 @@ def main() -> None:
             tools_all=["get_backup_status"], numbers=[it["hours_since_last_success"], it["rpo_hours"]])
     it = data("get_backup_status", {"resource_id": "db-erp-prod-01"})["items"][0]
     add("respaldos", "¿El respaldo de db-erp-prod-01 está al día?", tools_all=["get_backup_status"],
-        keywords_any=["cumple", "al día", "conforme"])
+        keywords_any=["cumpl", "al día", "conforme", "en orden"])
     add("respaldos", "¿Qué recursos no tienen ninguna política de respaldo asignada?",
         tools_all=["get_backup_status"], strings=["bv-datalake-prod-03-boot", "vol-erp-dev-99-clon"])
 
@@ -124,7 +124,7 @@ def main() -> None:
         add("workflow", f"Investiga el respaldo de {rid} y atiéndelo si no cumple.",
             tools_all=["run_backup_investigation"], strings=[inv["ticket_id"], inv["severity"]])
     add("workflow", "Investiga el respaldo de db-erp-prod-01.", tools_all=["run_backup_investigation"],
-        keywords_any=["cumple", "conforme", "al día"])
+        keywords_any=["cumpl", "conforme", "al día", "en orden"])
 
     # E. Manejo de errores (no debe inventar)
     # El agente puede detectar la falta de cobertura por el system prompt o por el OUT_OF_RANGE de la tool:

@@ -29,14 +29,18 @@ TOOLS: dict[str, ToolDef] = {
             "get_inventory",
             "Consulta el inventario de recursos (instancias, volúmenes, bases de datos, file systems, buckets, "
             "balanceadores). Filtra por tipo, ambiente, aplicación, región, estado, etiqueta faltante o volúmenes "
-            "sin asociar. Devuelve total_matched (conteo exacto) e items.",
+            "sin asociar; si omites resource_type busca en todos los tipos en una sola llamada. Cada item trae "
+            "resource_id, type, environment, application, region, state, shape, ocpus, memory_gb, size_gb, "
+            "storage_gb, attached_to, created_at y tags. Devuelve total_matched (conteo exacto), count_by_type "
+            "e items.",
             "read",
         ),
         ToolDef(
             "get_backup_status",
             "Devuelve el estado de respaldos y si cada recurso cumple su RPO/política. Úsala para preguntas de "
             "cumplimiento de respaldos; con only_non_compliant=true lista solo los incumplimientos. Devuelve "
-            "non_compliant_count y horas desde el último respaldo exitoso.",
+            "non_compliant_count, count_by_reason (conteo por motivo, p. ej. NO_POLICY) y horas desde el último "
+            "respaldo exitoso.",
             "read",
         ),
         ToolDef(

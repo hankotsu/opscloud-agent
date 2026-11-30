@@ -28,3 +28,9 @@ def test_numbers_from_question_and_tool_strings_are_valid_sources():
 
 def test_list_markers_are_ignored():
     assert verifier.verify("1. vm-a-01\n2. vm-b-02", [])["verified"]
+
+
+def test_markdown_table_row_numbers_are_ignored():
+    answer = "| # | Recurso | Horas |\n|---|---|---|\n| 1 | fs-gis-prod-01 | 47.0 |\n| 2 | db-x-01 | 88.0 |"
+    assert verifier.verify(answer, [{"h": [47.0, 88.0]}])["verified"]
+    assert not verifier.verify("| 1 | fs-gis-prod-01 | 99.0 |", [{"h": 47.0}])["verified"]

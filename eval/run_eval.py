@@ -27,7 +27,12 @@ MALFORMED = {"VALIDATION_ERROR", "INTERNAL", "UPSTREAM_ERROR"}
 
 
 def _norm(s: str) -> str:
-    return s.lower()
+    """Normaliza para comparar texto: minúsculas, sin tildes, guiones/guiones bajos como espacio."""
+    import unicodedata
+
+    s = unicodedata.normalize("NFKD", s.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return " ".join(s.replace("-", " ").replace("_", " ").split())
 
 
 def grade(task: dict, res) -> dict:

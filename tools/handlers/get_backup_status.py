@@ -85,11 +85,15 @@ def handler(event: dict) -> dict:
                 continue
             evaluated.append(ev)
     evaluated.sort(key=lambda x: (x["compliant"], x["resource_id"]))
+    count_by_reason: dict[str, int] = {}
+    for e in evaluated:
+        count_by_reason[e["reason"]] = count_by_reason.get(e["reason"], 0) + 1
     items = evaluated[:limit]
     return {
         "as_of": dataset.metadata()["as_of"],
         "total_matched": len(evaluated),
         "non_compliant_count": sum(1 for e in evaluated if not e["compliant"]),
+        "count_by_reason": count_by_reason,
         "returned": len(items),
         "truncated": len(evaluated) > limit,
         "items": items,
