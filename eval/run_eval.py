@@ -79,6 +79,7 @@ def summarize(rows: list[dict]) -> dict:
         "error_handling_rate": round(sum(r["grade"]["success"] for r in err_rows) / len(err_rows) * 100, 1)
         if err_rows else None,
         "verified_rate": round(sum(r["result"]["verified"] for r in rows) / n * 100, 1) if n else 0,
+        "provider_errors": sum(1 for r in rows if r["result"]["stop_reason"] in {"provider_error", "exception"}),
         "escalation_rate": round(sum(r["result"]["escalated"] for r in rows) / n * 100, 1) if n else 0,
         "self_correction_rate": round(sum(r["result"]["self_corrected"] for r in rows) / n * 100, 1) if n else 0,
         "latency_ms": {"p50": pct(lat, 0.5), "p95": pct(lat, 0.95), "max": max(lat) if lat else 0},
@@ -104,6 +105,7 @@ def to_markdown(meta: dict, s: dict, rows: list[dict]) -> str:
         f"| Error Handling Rate | {s['error_handling_rate']} % |",
         f"| Respuestas con cifras verificadas | {s['verified_rate']} % |",
         f"| Escalamiento small→large | {s['escalation_rate']} % |",
+        f"| Errores del proveedor LLM (controlados) | {s['provider_errors']} |",
         f"| Latencia de resolución p50 / p95 | {s['latency_ms']['p50']} / {s['latency_ms']['p95']} ms |",
         f"| Pasos promedio por tarea | {s['avg_steps']} |",
         f"| Tool calls promedio por tarea | {s['avg_tool_calls']} |",
@@ -154,7 +156,12 @@ def main() -> None:
 
     rows, models = [], set()
     for i, t in enumerate(tasks, 1):
-        res = agent.run(t["question"], None if a.tier == "router" else a.tier)
+        try:
+            res = agent.run(t["question"], None if a.tier == "router" else a.tier)
+        except Exception as e:  # noqa: BLE001 - una tarea fallida no detiene el eval
+            from orchestrator.app.agent import AgentResult
+            res = AgentResult("error", t["question"], f"ERROR: {type(e).__name__}: {e}", a.tier, None, False, [],
+                              False, False, 0, "exception", 0.0, {"input_tokens": 0, "output_tokens": 0}, [])
         g = grade(t, res)
         models.add(res.model_id or "?")
         rows.append({**t, "result": res.to_dict(), "grade": g})
@@ -169,7 +176,7 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"meta": meta, "summary": s, "rows": rows}, indent=2, ensure_ascii=False,
                               default=str), encoding="utf-8")
-    out.with_suffix(".md").write_text(to_markdown(meta, s, rows), encoding="utf-8")
+    out.with_suffix(".md").write_text(to_markdown(meta, s, rows), encoding="utf-8-sig")
     print(f"\nResultados: {out}\nResumen:    {out.with_suffix('.md')}")
 
 

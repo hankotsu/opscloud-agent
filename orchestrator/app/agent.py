@@ -110,24 +110,41 @@ class Agent:
                 "verified": False, "unverified": [], "steps": self.settings.max_steps, "stop_reason": "max_steps",
                 "usage": usage, "records": records, "self_corrected": corrected, "model_id": model_id}
 
+    def _safe_loop(self, question: str, tier: str, trace_id: str) -> dict:
+        """Ejecuta el ciclo ReAct; un error del proveedor LLM no tumba al agente."""
+        try:
+            return self._loop(question, tier, trace_id)
+        except Exception as e:  # noqa: BLE001 - frontera con el proveedor (throttling, acceso, red)
+            err = f"{type(e).__name__}: {str(e)[:300]}"
+            log.warning(json.dumps({"event": "provider_error", "trace_id": trace_id, "tier": tier, "error": err}))
+            return {"answer": "No pude completar la consulta: el modelo de lenguaje no está disponible en este "
+                              "momento. Intenta nuevamente en unos minutos.",
+                    "verified": False, "unverified": [], "steps": 0, "stop_reason": "provider_error",
+                    "usage": Usage(), "records": [], "self_corrected": False,
+                    "model_id": self.provider.model_id(tier), "error": err}
+
     def run(self, question: str, tier: str | None = None) -> AgentResult:
         trace_id = uuid.uuid4().hex
         started = time.perf_counter()
         first_tier = tier or router.choose_tier(question)
         attempts = []
-        out = self._loop(question, first_tier, trace_id)
-        attempts.append({"tier": first_tier, "verified": out["verified"], "stop_reason": out["stop_reason"]})
+        out = self._safe_loop(question, first_tier, trace_id)
+        attempts.append({"tier": first_tier, "verified": out["verified"], "stop_reason": out["stop_reason"],
+                         **({"error": out["error"]} if "error" in out else {})})
         final_tier, escalated = first_tier, False
         total_usage = Usage()
         total_usage.add(out["usage"])
         all_records = list(out["records"])
         ok = out["verified"] and out["stop_reason"] == "final_answer"
         if not ok and first_tier == "small" and self.settings.escalate_on_failure and tier is None:
-            out = self._loop(question, "large", trace_id)
-            attempts.append({"tier": "large", "verified": out["verified"], "stop_reason": out["stop_reason"]})
-            final_tier, escalated = "large", True
-            total_usage.add(out["usage"])
-            all_records.extend(out["records"])
+            out2 = self._safe_loop(question, "large", trace_id)
+            attempts.append({"tier": "large", "verified": out2["verified"], "stop_reason": out2["stop_reason"],
+                             **({"error": out2["error"]} if "error" in out2 else {})})
+            total_usage.add(out2["usage"])
+            all_records.extend(out2["records"])
+            # Si el tier large falla por el proveedor, se conserva la mejor respuesta disponible (la del small).
+            if out2["stop_reason"] != "provider_error" or out["stop_reason"] == "provider_error":
+                out, final_tier, escalated = out2, "large", True
         result = AgentResult(
             trace_id=trace_id, question=question, answer=out["answer"], tier=final_tier,
             model_id=out["model_id"], verified=out["verified"], unverified_numbers=out["unverified"],
@@ -138,7 +155,8 @@ class Agent:
         )
         log.info(json.dumps({"event": "agent_run", "trace_id": trace_id, "tier": final_tier,
                              "escalated": escalated, "verified": result.verified, "steps": result.steps,
-                             "tool_calls": len(all_records), "latency_ms": result.latency_ms, **result.usage}))
+                             "stop_reason": result.stop_reason, "tool_calls": len(all_records),
+                             "latency_ms": result.latency_ms, **result.usage}))
         return result
 
 

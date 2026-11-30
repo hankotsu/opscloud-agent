@@ -88,3 +88,19 @@ def test_message_conversion_bedrock_and_ollama():
     o = to_ollama_messages("sys", msgs)
     assert o[0]["role"] == "system" and o[2]["tool_calls"][0]["function"]["name"] == "get_inventory"
     assert o[3]["role"] == "tool" and o[3]["tool_name"] == "get_inventory"
+
+
+def test_provider_failure_on_escalation_keeps_small_answer():
+    def boom(_msgs):
+        raise RuntimeError("Model use case details have not been submitted")
+    a = agent([ProviderResponse(text="Cuesta 999 USD."), ProviderResponse(text="Cuesta 999 USD."), boom])
+    r = a.run("¿Cuánto costó octubre?")
+    assert not r.escalated and r.tier == "small" and r.stop_reason == "final_answer"
+    assert r.attempts[1]["stop_reason"] == "provider_error" and "use case" in r.attempts[1]["error"]
+
+
+def test_provider_failure_on_forced_tier_returns_controlled_error():
+    def boom(_msgs):
+        raise RuntimeError("ThrottlingException")
+    r = agent([boom]).run("¿Cuántas instancias hay?", tier="large")
+    assert r.stop_reason == "provider_error" and not r.verified and "no está disponible" in r.answer
