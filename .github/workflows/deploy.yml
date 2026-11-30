@@ -15,6 +15,7 @@ on:
       - "data/synthetic/**"
       - "Dockerfile"
       - "requirements.txt"
+      - ".github/workflows/deploy.yml"
 
 permissions:
   id-token: write
@@ -60,10 +61,15 @@ jobs:
           -backend-config="encrypt=true"
           -backend-config="use_lockfile=true"
 
-      - name: Fase 1 — tools, workflow y repositorio ECR
+      - name: Fase 1 - tools, workflow y repositorio ECR
         working-directory: infra/terraform
         run: |
           CURRENT_IMAGE=$(terraform output -raw orchestrator_image_uri 2>/dev/null || true)
+          # Solo se reutiliza si es una URI real de ECR (en el primer despliegue no hay outputs).
+          if [[ ! "$CURRENT_IMAGE" =~ ^[0-9]+\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/.+:.+$ ]]; then
+            CURRENT_IMAGE=""
+          fi
+          echo "Imagen actual: '${CURRENT_IMAGE}'"
           terraform apply -auto-approve -input=false -var "orchestrator_image_uri=${CURRENT_IMAGE}"
           echo "ECR_URL=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_ENV"
 
@@ -72,11 +78,15 @@ jobs:
       - name: Build + push de la imagen del orquestador
         run: |
           IMAGE="${ECR_URL}:${GITHUB_SHA}"
-          docker build --provenance=false -t "$IMAGE" .
-          docker push "$IMAGE"
+          if aws ecr describe-images --repository-name "${ECR_URL#*/}" --image-ids imageTag="${GITHUB_SHA}" >/dev/null 2>&1; then
+            echo "La imagen ${GITHUB_SHA} ya existe en ECR (tags inmutables); se reutiliza."
+          else
+            docker build --provenance=false -t "$IMAGE" .
+            docker push "$IMAGE"
+          fi
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
 
-      - name: Fase 2 — Lambda del orquestador con la nueva imagen
+      - name: Fase 2 - Lambda del orquestador con la nueva imagen
         working-directory: infra/terraform
         run: terraform apply -auto-approve -input=false -var "orchestrator_image_uri=${IMAGE}"
 
