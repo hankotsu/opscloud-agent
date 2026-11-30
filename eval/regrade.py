@@ -8,7 +8,11 @@ Para cada respuesta guardada:
 Sirve para corregir falsos positivos del verificador o del calificador de forma transparente:
 las respuestas de los modelos no cambian, solo la regla con la que se miden.
 
+Por defecto se ELIMINAN de las salidas re-ejecutadas los campos que las tools ganaron después de la
+corrida (V2_FIELDS): así la re-verificación solo usa datos que el modelo realmente pudo ver.
+
     python eval/regrade.py eval/results/bedrock_small_XXXX.json [otro.json ...]
+    python eval/regrade.py --keep-new-fields ...   # (no recomendado) incluye campos agregados después
 """
 
 from __future__ import annotations
@@ -24,8 +28,18 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+# Campos agregados a las salidas de las tools después de las corridas v1 (30/11/2026 00:01–00:40).
+V2_FIELDS = {"get_backup_status": ["count_by_reason"]}
 
-def regrade_file(path: Path, tasks: dict) -> dict:
+
+def strip_new_fields(name: str, env: dict) -> dict:
+    data = env.get("data")
+    if not isinstance(data, dict) or name not in V2_FIELDS:
+        return env
+    return {**env, "data": {k: v for k, v in data.items() if k not in V2_FIELDS[name]}}
+
+
+def regrade_file(path: Path, tasks: dict, keep_new_fields: bool = False) -> dict:
     from eval.run_eval import grade, summarize, to_markdown
     from orchestrator.app import verifier
     from orchestrator.app.dispatcher import ToolDispatcher
@@ -39,7 +53,10 @@ def regrade_file(path: Path, tasks: dict) -> dict:
         if res["stop_reason"] in {"provider_error", "exception"}:
             new_grade = grade(task, SimpleNamespace(**{**res, "tool_calls": []}))
         else:
-            tool_results = [dispatcher.call(c["name"], c["arguments"])[0] for c in res["tool_calls"]]
+            tool_results = []
+            for c in res["tool_calls"]:
+                env = dispatcher.call(c["name"], c["arguments"])[0]
+                tool_results.append(env if keep_new_fields else strip_new_fields(c["name"], env))
             check = verifier.verify(res["answer"], tool_results, res["question"])
             calls = [SimpleNamespace(**c) for c in res["tool_calls"]]
             res = {**res, "verified": check["verified"], "unverified_numbers": check["unverified"]}
@@ -48,7 +65,8 @@ def regrade_file(path: Path, tasks: dict) -> dict:
             changes.append((row["id"], row["grade"]["success"], new_grade["success"]))
         rows.append({**row, "expected": task["expected"], "result": res, "grade": new_grade})
 
-    meta = {**data["meta"], "regraded_from": path.name, "regraded_at": time.strftime("%Y-%m-%d %H:%M:%S")}
+    meta = {**data["meta"], "regraded_from": path.name, "regraded_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "tool_outputs": "con campos nuevos" if keep_new_fields else "sin campos agregados en v2"}
     summary = summarize(rows)
     out = path.with_name(path.stem + "_regrade.json")
     out.write_text(json.dumps({"meta": meta, "summary": summary, "rows": rows}, indent=2, ensure_ascii=False,
@@ -64,7 +82,9 @@ def regrade_file(path: Path, tasks: dict) -> dict:
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    keep = "--keep-new-fields" in sys.argv
+    if not args:
         sys.exit(__doc__)
     tmp = Path(tempfile.mkdtemp(prefix="opscloud_regrade_"))
     os.environ["OPSCLOUD_LOCAL_STORE"] = str(tmp / "store.json")
@@ -76,8 +96,11 @@ def main() -> None:
         if line.strip():
             t = json.loads(line)
             tasks[t["id"]] = t
-    for arg in sys.argv[1:]:
-        r = regrade_file(Path(arg), tasks)
+    import logging
+
+    logging.getLogger("opscloud.tools").setLevel(logging.WARNING)
+    for arg in args:
+        r = regrade_file(Path(arg), tasks, keep_new_fields=keep)
         print(f"\n{r['file']}: Task Success {r['before']} % -> {r['after']} % | "
               f"verificadas {r['verified_before']} % -> {r['verified_after']} %  ({r['out']})")
         for i, a, b in r["changes"]:

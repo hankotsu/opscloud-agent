@@ -33,7 +33,8 @@ Corridas del 30/11/2026 con 36 tareas, en us-east-2, con tools en AWS Lambda.
 
 `eval/regrade.py` recalifica **las mismas respuestas guardadas**, sin volver a llamar a los modelos:
 1. re-ejecuta en local las mismas llamadas a tools (son determinísticas);
-2. re-verifica con el verificador corregido;
+2. re-verifica con el verificador corregido, **quitando de las salidas los campos agregados después de la
+   corrida** (`count_by_reason`), para que solo cuente la información que el modelo realmente vio;
 3. califica con las expectativas actualizadas.
 
 Así se separa el efecto de corregir **la regla de medición** (v1 recalificado) del efecto de mejorar **el sistema** (v2: descripciones y `count_by_reason`, que requieren nuevas corridas).

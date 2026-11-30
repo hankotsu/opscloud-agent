@@ -50,3 +50,19 @@ def test_regrade_reverifies_with_local_tools(tmp_path):
                  encoding="utf-8")
     out = regrade_file(f, {task["id"]: task})
     assert out["after"] == 100.0 and out["changes"] == [("respaldos-07", False, True)]
+
+
+def test_regrade_strips_fields_added_after_the_run(tmp_path):
+    from eval.regrade import regrade_file
+
+    task = {"id": "respaldos-07", "category": "respaldos", "question": "¿Cuántos sin política?",
+            "expected": {"tools_all": ["get_backup_status"]}}
+    call = ToolCallRecord(1, "get_backup_status", {"only_non_compliant": True}, True, None, 5.0)
+    res = result("Hay 2 recursos sin política.", [call], verified=False)
+    row = {**task, "result": res.to_dict(), "grade": {"success": False, "checks": {"verified": False}}}
+    f = tmp_path / "run.json"
+    f.write_text(json.dumps({"meta": {"provider": "b", "tier": "small", "models": ["m"], "timestamp": "t"},
+                             "summary": {"task_success_rate": 0.0, "verified_rate": 0.0}, "rows": [row]}),
+                 encoding="utf-8")
+    assert regrade_file(f, {task["id"]: task})["after"] == 0.0          # v1: el "2" no estaba en la salida
+    assert regrade_file(f, {task["id"]: task}, keep_new_fields=True)["after"] == 100.0
