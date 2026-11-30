@@ -1,0 +1,10 @@
+region             = "us-east-2"
+environment        = "dev"
+budget_email       = "tu-correo@ejemplo.com"
+budget_limit_usd   = 20
+notification_email = ""
+# Verificar IDs habilitados en Bedrock > Model catalog (pueden cambiar con nuevas versiones):
+bedrock_model_small = "us.amazon.nova-2-lite-v1:0"
+bedrock_model_large = "us.anthropic.claude-sonnet-4-6"
+# Lo completa el pipeline de deploy con la imagen recién publicada:
+orchestrator_image_uri = ""

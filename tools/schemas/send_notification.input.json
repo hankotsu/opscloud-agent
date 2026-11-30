@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "send_notification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["channel", "recipient_group", "subject", "body", "idempotency_key"],
+  "x-orchestrator-filled": ["idempotency_key"],
+  "properties": {
+    "channel": {"type": "string", "enum": ["email", "chat"]},
+    "recipient_group": {"type": "string", "enum": ["ops-oncall", "finops", "app-owners"]},
+    "subject": {"type": "string", "minLength": 3, "maxLength": 100},
+    "body": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{8,128}$"}
+  }
+}

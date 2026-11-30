@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "get_inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "resource_id": {"type": "string", "minLength": 3, "maxLength": 80, "description": "ID exacto del recurso (ej. vm-erp-prod-01)."},
+    "resource_type": {"type": "string", "enum": ["compute", "boot_volume", "block_volume", "db_system", "file_system", "bucket", "load_balancer", "nat_gateway"]},
+    "environment": {"type": "string", "enum": ["PROD", "QA", "DEV"]},
+    "application": {"type": "string", "minLength": 2, "maxLength": 40},
+    "region": {"type": "string", "enum": ["sa-region-1", "sa-region-2"]},
+    "state": {"type": "string", "enum": ["RUNNING", "STOPPED", "AVAILABLE"]},
+    "missing_tag": {"type": "string", "enum": ["owner_team", "cost_center"], "description": "Devuelve solo recursos sin esa etiqueta."},
+    "unattached_only": {"type": "boolean", "description": "Solo volúmenes sin instancia asociada."},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Máximo de elementos a devolver (por defecto 25). total_matched siempre trae el conteo completo."}
+  }
+}

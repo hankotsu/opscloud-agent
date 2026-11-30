@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "create_ticket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "description", "severity", "idempotency_key"],
+  "x-orchestrator-filled": ["idempotency_key"],
+  "properties": {
+    "title": {"type": "string", "minLength": 5, "maxLength": 120},
+    "description": {"type": "string", "minLength": 10, "maxLength": 2000},
+    "severity": {"type": "string", "enum": ["P1", "P2", "P3", "P4"], "description": "P1 caída total PROD; P2 riesgo alto PROD; P3 no-PROD o riesgo medio; P4 informativo."},
+    "category": {"type": "string", "enum": ["backup", "cost", "capacity", "security", "tagging", "other"]},
+    "resource_id": {"type": "string", "minLength": 3, "maxLength": 80},
+    "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{8,128}$"}
+  }
+}

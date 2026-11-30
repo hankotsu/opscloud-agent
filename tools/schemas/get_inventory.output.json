@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": ["total_matched", "returned", "truncated", "filters", "items"],
+  "properties": {
+    "total_matched": {"type": "integer", "minimum": 0},
+    "returned": {"type": "integer", "minimum": 0},
+    "truncated": {"type": "boolean"},
+    "filters": {"type": "object"},
+    "count_by_type": {"type": "object"},
+    "items": {"type": "array", "items": {"type": "object", "required": ["resource_id", "type", "environment", "application", "region"],
+      "properties": {"resource_id": {"type": "string"}, "type": {"type": "string"}, "environment": {"type": "string"}, "application": {"type": "string"}, "region": {"type": "string"}}}}
+  }
+}

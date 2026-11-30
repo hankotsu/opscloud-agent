@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "required": [
+    "resource_id",
+    "finding",
+    "summary",
+    "execution"
+  ],
+  "properties": {
+    "resource_id": {
+      "type": "string"
+    },
+    "finding": {
+      "type": "string",
+      "enum": [
+        "COMPLIANT",
+        "NON_COMPLIANT",
+        "NOT_FOUND",
+        "NOT_APPLICABLE",
+        "VALIDATION_ERROR",
+        "UPSTREAM_ERROR",
+        "INTERNAL"
+      ]
+    },
+    "severity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ticket_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ticket_duplicate": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "notified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "mode"
+      ]
+    }
+  }
+}

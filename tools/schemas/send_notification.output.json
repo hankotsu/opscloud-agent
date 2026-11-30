@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": ["message_id", "delivered", "duplicate", "channel", "recipient_group"],
+  "properties": {
+    "message_id": {"type": "string"},
+    "delivered": {"type": "boolean"},
+    "duplicate": {"type": "boolean"},
+    "channel": {"type": "string"},
+    "recipient_group": {"type": "string"}
+  }
+}

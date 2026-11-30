@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "required": ["ticket_id", "status", "severity", "created", "duplicate", "created_at"],
+  "properties": {
+    "ticket_id": {"type": "string", "pattern": "^TCK-[0-9A-F]{8}$"},
+    "status": {"type": "string", "enum": ["OPEN"]},
+    "severity": {"type": "string"},
+    "created": {"type": "boolean"},
+    "duplicate": {"type": "boolean"},
+    "created_at": {"type": "string"}
+  }
+}

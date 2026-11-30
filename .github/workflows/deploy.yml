@@ -1,0 +1,90 @@
+name: deploy
+
+# Despliegue a AWS con OIDC (sin access keys). Variables del repo (Settings > Secrets and variables > Variables):
+#   AWS_REGION, AWS_DEPLOY_ROLE_ARN, TF_STATE_BUCKET   (salidas de infra/bootstrap)
+#   BUDGET_EMAIL (opcional)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "orchestrator/**"
+      - "workflow/**"
+      - "infra/terraform/**"
+      - "data/synthetic/**"
+      - "Dockerfile"
+      - "requirements.txt"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: dev
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_budget_email: ${{ vars.BUDGET_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas antes de desplegar
+        run: pip install -r requirements-dev.txt && python -m pytest
+      - run: python scripts/build_lambda_zip.py
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+
+      - name: terraform init
+        working-directory: infra/terraform
+        run: >
+          terraform init
+          -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          -backend-config="key=opscloud/dev.tfstate"
+          -backend-config="region=${{ vars.AWS_REGION }}"
+          -backend-config="encrypt=true"
+          -backend-config="use_lockfile=true"
+
+      - name: Fase 1 — tools, workflow y repositorio ECR
+        working-directory: infra/terraform
+        run: |
+          CURRENT_IMAGE=$(terraform output -raw orchestrator_image_uri 2>/dev/null || true)
+          terraform apply -auto-approve -input=false -var "orchestrator_image_uri=${CURRENT_IMAGE}"
+          echo "ECR_URL=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_ENV"
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build + push de la imagen del orquestador
+        run: |
+          IMAGE="${ECR_URL}:${GITHUB_SHA}"
+          docker build --provenance=false -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Fase 2 — Lambda del orquestador con la nueva imagen
+        working-directory: infra/terraform
+        run: terraform apply -auto-approve -input=false -var "orchestrator_image_uri=${IMAGE}"
+
+      - name: Smoke test de las tools desplegadas
+        run: |
+          aws lambda invoke --function-name opscloud-dev-get_inventory \
+            --cli-binary-format raw-in-base64-out --payload '{"environment":"PROD","limit":1}' out.json >/dev/null
+          python -c "import json; r=json.load(open('out.json')); assert r['ok'], r; print('get_inventory OK:', r['data']['total_matched'])"
+          aws lambda invoke --function-name opscloud-dev-run_backup_investigation \
+            --cli-binary-format raw-in-base64-out --payload '{"resource_id":"db-erp-prod-01"}' wf.json >/dev/null
+          python -c "import json; r=json.load(open('wf.json')); assert r['ok'], r; print('workflow OK:', r['data']['finding'], r['data']['execution']['mode'])"

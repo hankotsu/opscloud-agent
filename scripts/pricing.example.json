@@ -1,0 +1,47 @@
+{
+  "_nota": "Completa con precios vigentes de las páginas oficiales (no inventar). Bedrock: https://aws.amazon.com/bedrock/pricing/ · Lambda: https://aws.amazon.com/lambda/pricing/ · Step Functions: https://aws.amazon.com/step-functions/pricing/ · DynamoDB: https://aws.amazon.com/dynamodb/pricing/on-demand/ · SNS: https://aws.amazon.com/sns/pricing/. Región: us-east-2. Fecha de consulta: COMPLETAR.",
+  "currency": "USD",
+  "models": {
+    "us.amazon.nova-2-lite-v1:0": {
+      "input_per_1k_tokens": null,
+      "output_per_1k_tokens": null
+    },
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "input_per_1k_tokens": null,
+      "output_per_1k_tokens": null
+    },
+    "us.anthropic.claude-sonnet-4-6": {
+      "input_per_1k_tokens": null,
+      "output_per_1k_tokens": null
+    },
+    "qwen2.5:3b": {
+      "input_per_1k_tokens": 0,
+      "output_per_1k_tokens": 0
+    },
+    "qwen2.5:7b": {
+      "input_per_1k_tokens": 0,
+      "output_per_1k_tokens": 0
+    }
+  },
+  "lambda": {
+    "per_1m_requests": null,
+    "per_gb_second_arm64": null,
+    "per_gb_second_x86": null
+  },
+  "stepfunctions_express": {
+    "per_1m_requests": null,
+    "per_gb_second": null
+  },
+  "dynamodb_on_demand": {
+    "per_1m_write_units": null,
+    "per_1m_read_units": null
+  },
+  "assumptions": {
+    "tool_lambda_memory_gb": 0.25,
+    "tool_lambda_avg_duration_s": 0.05,
+    "orchestrator_memory_gb": 1.0,
+    "workflow_memory_gb": 0.064,
+    "workflow_avg_duration_s": 1.0,
+    "monthly_tasks": 3000
+  }
+}

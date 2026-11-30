@@ -1,0 +1,22 @@
+# Desarrollo local: orquestador en contenedor contra Ollama del host (Windows/WSL o Linux).
+#   docker compose up --build
+#   curl -s localhost:8080/v1/agent/run -H 'Content-Type: application/json' -d '{"question":"¿Cuántas instancias hay en PROD?"}'
+services:
+  orchestrator:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      OPSCLOUD_PROVIDER: ${OPSCLOUD_PROVIDER:-ollama}
+      OPSCLOUD_TOOL_MODE: local
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      OLLAMA_MODEL_SMALL: ${OLLAMA_MODEL_SMALL:-qwen2.5:3b}
+      OLLAMA_MODEL_LARGE: ${OLLAMA_MODEL_LARGE:-qwen2.5:7b}
+      OPSCLOUD_API_KEY: ${OPSCLOUD_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": ["period", "currency", "group_by", "total_usd", "rows", "truncated"],
+  "properties": {
+    "period": {"type": "object", "required": ["start", "end", "days"]},
+    "currency": {"type": "string", "enum": ["USD"]},
+    "group_by": {"type": "string"},
+    "total_usd": {"type": "number"},
+    "previous_total_usd": {"type": ["number", "null"]},
+    "delta_usd": {"type": ["number", "null"]},
+    "delta_pct": {"type": ["number", "null"]},
+    "truncated": {"type": "boolean"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "rows": {"type": "array", "items": {"type": "object", "required": ["key", "cost_usd", "pct_of_total"],
+      "properties": {"key": {"type": "string"}, "cost_usd": {"type": "number"}, "pct_of_total": {"type": "number"}}}}
+  }
+}

@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+build
+infra
+docs
+eval/results
+tests
+.env
+*.local*
+.local_store.json
+.local_outbox.jsonl

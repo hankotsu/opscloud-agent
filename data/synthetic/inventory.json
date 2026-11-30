@@ -1,0 +1,1390 @@
+[
+ {
+  "resource_id": "vm-facturacion-prod-01",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-facturacion-prod-01-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "size_gb": 100,
+  "attached_to": "vm-facturacion-prod-01",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-facturacion-prod-01-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "size_gb": 1024,
+  "attached_to": "vm-facturacion-prod-01",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-facturacion-prod-02",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-facturacion-prod-02-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "size_gb": 100,
+  "attached_to": "vm-facturacion-prod-02",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-facturacion-prod-02-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "size_gb": 256,
+  "attached_to": "vm-facturacion-prod-02",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "db-facturacion-prod-01",
+  "type": "db_system",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "ocpus": 4,
+  "storage_gb": 1024,
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "lb-facturacion-prod-01",
+  "type": "load_balancer",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bkt-facturacion-prod-docs",
+  "type": "bucket",
+  "environment": "PROD",
+  "application": "facturacion",
+  "compartment": "cmp-prod-facturacion",
+  "storage_gb": 150,
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-facturacion-qa-01",
+  "type": "compute",
+  "environment": "QA",
+  "application": "facturacion",
+  "compartment": "cmp-qa-facturacion",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 2,
+  "memory_gb": 32,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-facturacion-qa-01-boot",
+  "type": "boot_volume",
+  "environment": "QA",
+  "application": "facturacion",
+  "compartment": "cmp-qa-facturacion",
+  "size_gb": 100,
+  "attached_to": "vm-facturacion-qa-01",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "db-facturacion-qa-01",
+  "type": "db_system",
+  "environment": "QA",
+  "application": "facturacion",
+  "compartment": "cmp-qa-facturacion",
+  "ocpus": 2,
+  "storage_gb": 256,
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-facturacion-dev-01",
+  "type": "compute",
+  "environment": "DEV",
+  "application": "facturacion",
+  "compartment": "cmp-dev-facturacion",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 1,
+  "memory_gb": 16,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-facturacion-dev-01-boot",
+  "type": "boot_volume",
+  "environment": "DEV",
+  "application": "facturacion",
+  "compartment": "cmp-dev-facturacion",
+  "size_gb": 100,
+  "attached_to": "vm-facturacion-dev-01",
+  "tags": {
+   "owner_team": "equipo-finanzas-ti",
+   "cost_center": "CC-110",
+   "application": "facturacion"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-portal-clientes-prod-01",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-portal-clientes-prod-01-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "size_gb": 100,
+  "attached_to": "vm-portal-clientes-prod-01",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-portal-clientes-prod-01-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "size_gb": 1024,
+  "attached_to": "vm-portal-clientes-prod-01",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-portal-clientes-prod-02",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-portal-clientes-prod-02-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "size_gb": 100,
+  "attached_to": "vm-portal-clientes-prod-02",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-portal-clientes-prod-02-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "size_gb": 512,
+  "attached_to": "vm-portal-clientes-prod-02",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "db-portal-clientes-prod-01",
+  "type": "db_system",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "ocpus": 4,
+  "storage_gb": 1024,
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "lb-portal-clientes-prod-01",
+  "type": "load_balancer",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bkt-portal-clientes-prod-docs",
+  "type": "bucket",
+  "environment": "PROD",
+  "application": "portal-clientes",
+  "compartment": "cmp-prod-portal-clientes",
+  "storage_gb": 150,
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-portal-clientes-qa-01",
+  "type": "compute",
+  "environment": "QA",
+  "application": "portal-clientes",
+  "compartment": "cmp-qa-portal-clientes",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 2,
+  "memory_gb": 32,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-portal-clientes-qa-01-boot",
+  "type": "boot_volume",
+  "environment": "QA",
+  "application": "portal-clientes",
+  "compartment": "cmp-qa-portal-clientes",
+  "size_gb": 100,
+  "attached_to": "vm-portal-clientes-qa-01",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "db-portal-clientes-qa-01",
+  "type": "db_system",
+  "environment": "QA",
+  "application": "portal-clientes",
+  "compartment": "cmp-qa-portal-clientes",
+  "ocpus": 2,
+  "storage_gb": 256,
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-portal-clientes-dev-01",
+  "type": "compute",
+  "environment": "DEV",
+  "application": "portal-clientes",
+  "compartment": "cmp-dev-portal-clientes",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 1,
+  "memory_gb": 16,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-portal-clientes-dev-01-boot",
+  "type": "boot_volume",
+  "environment": "DEV",
+  "application": "portal-clientes",
+  "compartment": "cmp-dev-portal-clientes",
+  "size_gb": 100,
+  "attached_to": "vm-portal-clientes-dev-01",
+  "tags": {
+   "owner_team": "equipo-canales",
+   "cost_center": "CC-120",
+   "application": "portal-clientes"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-gis-prod-01",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-gis-prod-01-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "size_gb": 100,
+  "attached_to": "vm-gis-prod-01",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-gis-prod-01-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "size_gb": 256,
+  "attached_to": "vm-gis-prod-01",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-gis-prod-02",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-gis-prod-02-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "size_gb": 100,
+  "attached_to": "vm-gis-prod-02",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-gis-prod-02-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "size_gb": 256,
+  "attached_to": "vm-gis-prod-02",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "fs-gis-prod-01",
+  "type": "file_system",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "storage_gb": 2000,
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bkt-gis-prod-docs",
+  "type": "bucket",
+  "environment": "PROD",
+  "application": "gis",
+  "compartment": "cmp-prod-gis",
+  "storage_gb": 900,
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-gis-qa-01",
+  "type": "compute",
+  "environment": "QA",
+  "application": "gis",
+  "compartment": "cmp-qa-gis",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 2,
+  "memory_gb": 32,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-gis-qa-01-boot",
+  "type": "boot_volume",
+  "environment": "QA",
+  "application": "gis",
+  "compartment": "cmp-qa-gis",
+  "size_gb": 100,
+  "attached_to": "vm-gis-qa-01",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-gis-dev-01",
+  "type": "compute",
+  "environment": "DEV",
+  "application": "gis",
+  "compartment": "cmp-dev-gis",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 1,
+  "memory_gb": 16,
+  "state": "STOPPED",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-gis-dev-01-boot",
+  "type": "boot_volume",
+  "environment": "DEV",
+  "application": "gis",
+  "compartment": "cmp-dev-gis",
+  "size_gb": 100,
+  "attached_to": "vm-gis-dev-01",
+  "tags": {
+   "owner_team": "equipo-geodatos",
+   "cost_center": "CC-130",
+   "application": "gis"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-erp-prod-01",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-erp-prod-01-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "size_gb": 100,
+  "attached_to": "vm-erp-prod-01",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-erp-prod-01-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "size_gb": 256,
+  "attached_to": "vm-erp-prod-01",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-erp-prod-02",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-erp-prod-02-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "size_gb": 100,
+  "attached_to": "vm-erp-prod-02",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-erp-prod-02-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "size_gb": 1024,
+  "attached_to": "vm-erp-prod-02",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "db-erp-prod-01",
+  "type": "db_system",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "ocpus": 4,
+  "storage_gb": 1024,
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bkt-erp-prod-docs",
+  "type": "bucket",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "storage_gb": 900,
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-erp-qa-01",
+  "type": "compute",
+  "environment": "QA",
+  "application": "erp",
+  "compartment": "cmp-qa-erp",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 2,
+  "memory_gb": 32,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-erp-qa-01-boot",
+  "type": "boot_volume",
+  "environment": "QA",
+  "application": "erp",
+  "compartment": "cmp-qa-erp",
+  "size_gb": 100,
+  "attached_to": "vm-erp-qa-01",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "db-erp-qa-01",
+  "type": "db_system",
+  "environment": "QA",
+  "application": "erp",
+  "compartment": "cmp-qa-erp",
+  "ocpus": 2,
+  "storage_gb": 256,
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-erp-dev-01",
+  "type": "compute",
+  "environment": "DEV",
+  "application": "erp",
+  "compartment": "cmp-dev-erp",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 1,
+  "memory_gb": 16,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-erp-dev-01-boot",
+  "type": "boot_volume",
+  "environment": "DEV",
+  "application": "erp",
+  "compartment": "cmp-dev-erp",
+  "size_gb": 100,
+  "attached_to": "vm-erp-dev-01",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-mesa-ayuda-prod-01",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-mesa-ayuda-prod-01-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "size_gb": 100,
+  "attached_to": "vm-mesa-ayuda-prod-01",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-mesa-ayuda-prod-01-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "size_gb": 1024,
+  "attached_to": "vm-mesa-ayuda-prod-01",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-mesa-ayuda-prod-02",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-mesa-ayuda-prod-02-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "size_gb": 100,
+  "attached_to": "vm-mesa-ayuda-prod-02",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-mesa-ayuda-prod-02-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "size_gb": 256,
+  "attached_to": "vm-mesa-ayuda-prod-02",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bkt-mesa-ayuda-prod-docs",
+  "type": "bucket",
+  "environment": "PROD",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-prod-mesa-ayuda",
+  "storage_gb": 900,
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-mesa-ayuda-qa-01",
+  "type": "compute",
+  "environment": "QA",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-qa-mesa-ayuda",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 2,
+  "memory_gb": 32,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-mesa-ayuda-qa-01-boot",
+  "type": "boot_volume",
+  "environment": "QA",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-qa-mesa-ayuda",
+  "size_gb": 100,
+  "attached_to": "vm-mesa-ayuda-qa-01",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-mesa-ayuda-dev-01",
+  "type": "compute",
+  "environment": "DEV",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-dev-mesa-ayuda",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 1,
+  "memory_gb": 16,
+  "state": "STOPPED",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-mesa-ayuda-dev-01-boot",
+  "type": "boot_volume",
+  "environment": "DEV",
+  "application": "mesa-ayuda",
+  "compartment": "cmp-dev-mesa-ayuda",
+  "size_gb": 100,
+  "attached_to": "vm-mesa-ayuda-dev-01",
+  "tags": {
+   "owner_team": "equipo-soporte",
+   "cost_center": "CC-150",
+   "application": "mesa-ayuda"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-datalake-prod-01",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-datalake-prod-01-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "size_gb": 100,
+  "attached_to": "vm-datalake-prod-01",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-datalake-prod-01-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "size_gb": 512,
+  "attached_to": "vm-datalake-prod-01",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-datalake-prod-02",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 4,
+  "memory_gb": 64,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-datalake-prod-02-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "size_gb": 100,
+  "attached_to": "vm-datalake-prod-02",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vol-datalake-prod-02-data",
+  "type": "block_volume",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "size_gb": 256,
+  "attached_to": "vm-datalake-prod-02",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "fs-datalake-prod-01",
+  "type": "file_system",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "storage_gb": 3500,
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bkt-datalake-prod-docs",
+  "type": "bucket",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "storage_gb": 150,
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-datalake-qa-01",
+  "type": "compute",
+  "environment": "QA",
+  "application": "datalake",
+  "compartment": "cmp-qa-datalake",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 2,
+  "memory_gb": 32,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-datalake-qa-01-boot",
+  "type": "boot_volume",
+  "environment": "QA",
+  "application": "datalake",
+  "compartment": "cmp-qa-datalake",
+  "size_gb": 100,
+  "attached_to": "vm-datalake-qa-01",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-datalake-dev-01",
+  "type": "compute",
+  "environment": "DEV",
+  "application": "datalake",
+  "compartment": "cmp-dev-datalake",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 1,
+  "memory_gb": 16,
+  "state": "RUNNING",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "bv-datalake-dev-01-boot",
+  "type": "boot_volume",
+  "environment": "DEV",
+  "application": "datalake",
+  "compartment": "cmp-dev-datalake",
+  "size_gb": 100,
+  "attached_to": "vm-datalake-dev-01",
+  "tags": {
+   "owner_team": "equipo-datos",
+   "cost_center": "CC-160",
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "vm-datalake-prod-03",
+  "type": "compute",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "shape": "VM.Standard.E5.Flex",
+  "ocpus": 8,
+  "memory_gb": 128,
+  "state": "RUNNING",
+  "created_at": "2026-11-10T15:30:00Z",
+  "tags": {
+   "owner_team": null,
+   "cost_center": null,
+   "application": "datalake"
+  },
+  "region": "sa-region-1"
+ },
+ {
+  "resource_id": "bv-datalake-prod-03-boot",
+  "type": "boot_volume",
+  "environment": "PROD",
+  "application": "datalake",
+  "compartment": "cmp-prod-datalake",
+  "size_gb": 200,
+  "attached_to": "vm-datalake-prod-03",
+  "created_at": "2026-11-10T15:30:00Z",
+  "tags": {
+   "owner_team": null,
+   "cost_center": null,
+   "application": "datalake"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE"
+ },
+ {
+  "resource_id": "vol-erp-dev-99-clon",
+  "type": "block_volume",
+  "environment": "DEV",
+  "application": "erp",
+  "compartment": "cmp-dev-erp",
+  "size_gb": 1024,
+  "attached_to": null,
+  "created_at": "2026-10-02T00:00:00Z",
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": null,
+   "application": "erp"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE"
+ },
+ {
+  "resource_id": "db-erp-prod-01-dr",
+  "type": "db_system",
+  "environment": "PROD",
+  "application": "erp",
+  "compartment": "cmp-prod-erp",
+  "region": "sa-region-2",
+  "ocpus": 2,
+  "storage_gb": 1024,
+  "tags": {
+   "owner_team": "equipo-erp",
+   "cost_center": "CC-140",
+   "application": "erp"
+  },
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ },
+ {
+  "resource_id": "nat-shared-prod-01",
+  "type": "nat_gateway",
+  "environment": "PROD",
+  "application": "red-compartida",
+  "compartment": "cmp-prod-network",
+  "tags": {
+   "owner_team": "equipo-infra",
+   "cost_center": "CC-100",
+   "application": "red-compartida"
+  },
+  "region": "sa-region-1",
+  "state": "AVAILABLE",
+  "created_at": "2026-03-15T00:00:00Z"
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tool_envelope",
+  "type": "object",
+  "required": ["ok", "data", "error", "meta"],
+  "properties": {
+    "ok": {"type": "boolean"},
+    "data": {"type": ["object", "null"]},
+    "error": {"type": ["object", "null"], "properties": {
+      "code": {"type": "string", "enum": ["VALIDATION_ERROR", "NOT_FOUND", "NOT_APPLICABLE", "OUT_OF_RANGE", "CONFLICT", "UPSTREAM_ERROR", "INTERNAL"]},
+      "message": {"type": "string"}, "retryable": {"type": "boolean"}, "details": {"type": "object"}}},
+    "meta": {"type": "object", "required": ["tool", "contract_version", "as_of", "duration_ms"]}
+  }
+}

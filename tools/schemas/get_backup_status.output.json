@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": ["as_of", "total_matched", "non_compliant_count", "returned", "truncated", "items"],
+  "properties": {
+    "as_of": {"type": "string"},
+    "total_matched": {"type": "integer"},
+    "non_compliant_count": {"type": "integer"},
+    "returned": {"type": "integer"},
+    "truncated": {"type": "boolean"},
+    "items": {"type": "array", "items": {"type": "object",
+      "required": ["resource_id", "policy", "last_status", "hours_since_last_success", "compliant", "reason", "summary"],
+      "properties": {
+        "resource_id": {"type": "string"}, "policy": {"type": "string"}, "last_status": {"type": "string"},
+        "hours_since_last_success": {"type": ["number", "null"]}, "compliant": {"type": "boolean"},
+        "reason": {"type": "string", "enum": ["OK", "NO_POLICY", "NEVER_SUCCEEDED", "LAST_ATTEMPT_FAILED", "RPO_EXCEEDED"]},
+        "summary": {"type": "string"}}}}
+  }
+}

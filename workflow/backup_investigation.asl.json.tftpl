@@ -1,0 +1,199 @@
+{
+  "Comment": "OpsCloud - Investigacion de respaldo no conforme (EXPRESS, invocada en modo sincrono por la tool run_backup_investigation)",
+  "StartAt": "GetBackupStatus",
+  "States": {
+    "GetBackupStatus": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${fn_get_backup_status}",
+        "Payload": {"resource_id.$": "$.resource_id"}
+      },
+      "ResultSelector": {"body.$": "$.Payload"},
+      "ResultPath": "$.backup",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "WorkflowFailed"}],
+      "Next": "BackupLookupOk"
+    },
+    "BackupLookupOk": {
+      "Type": "Choice",
+      "Choices": [
+        {"Variable": "$.backup.body.ok", "BooleanEquals": false, "Next": "NotEvaluable"}
+      ],
+      "Default": "IsCompliant"
+    },
+    "NotEvaluable": {
+      "Type": "Pass",
+      "Parameters": {
+        "resource_id.$": "$.resource_id",
+        "finding.$": "$.backup.body.error.code",
+        "severity": null,
+        "ticket_id": null,
+        "ticket_duplicate": null,
+        "notified": false,
+        "reason.$": "$.backup.body.error.code",
+        "summary.$": "$.backup.body.error.message"
+      },
+      "End": true
+    },
+    "IsCompliant": {
+      "Type": "Choice",
+      "Choices": [
+        {"Variable": "$.backup.body.data.items[0].compliant", "BooleanEquals": true, "Next": "Compliant"}
+      ],
+      "Default": "GetInventory"
+    },
+    "Compliant": {
+      "Type": "Pass",
+      "Parameters": {
+        "resource_id.$": "$.resource_id",
+        "finding": "COMPLIANT",
+        "severity": null,
+        "ticket_id": null,
+        "ticket_duplicate": null,
+        "notified": false,
+        "reason.$": "$.backup.body.data.items[0].reason",
+        "summary.$": "$.backup.body.data.items[0].summary"
+      },
+      "End": true
+    },
+    "GetInventory": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${fn_get_inventory}",
+        "Payload": {"resource_id.$": "$.resource_id"}
+      },
+      "ResultSelector": {"body.$": "$.Payload"},
+      "ResultPath": "$.inventory",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "WorkflowFailed"}],
+      "Next": "ClassifySeverity"
+    },
+    "ClassifySeverity": {
+      "Type": "Choice",
+      "Choices": [
+        {"Variable": "$.inventory.body.data.items[0].environment", "StringEquals": "PROD", "Next": "SeverityP2"}
+      ],
+      "Default": "SeverityP3"
+    },
+    "SeverityP2": {"Type": "Pass", "Result": "P2", "ResultPath": "$.severity", "Next": "CreateTicket"},
+    "SeverityP3": {"Type": "Pass", "Result": "P3", "ResultPath": "$.severity", "Next": "CreateTicket"},
+    "CreateTicket": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${fn_create_ticket}",
+        "Payload": {
+          "title.$": "States.Format('Respaldo no conforme: {}', $.resource_id)",
+          "description.$": "$.backup.body.data.items[0].summary",
+          "severity.$": "$.severity",
+          "category": "backup",
+          "resource_id.$": "$.resource_id",
+          "idempotency_key.$": "States.Format('bkinv-{}-{}', $.resource_id, $.request_date)"
+        }
+      },
+      "ResultSelector": {"body.$": "$.Payload"},
+      "ResultPath": "$.ticket",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "WorkflowFailed"}],
+      "Next": "TicketOk"
+    },
+    "TicketOk": {
+      "Type": "Choice",
+      "Choices": [
+        {"Variable": "$.ticket.body.ok", "BooleanEquals": false, "Next": "TicketRejected"}
+      ],
+      "Default": "Notify"
+    },
+    "TicketRejected": {
+      "Type": "Fail",
+      "Error": "TicketRejected",
+      "Cause": "create_ticket devolvio ok=false; ver logs de la ejecucion"
+    },
+    "Notify": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${fn_send_notification}",
+        "Payload": {
+          "channel": "chat",
+          "recipient_group": "ops-oncall",
+          "subject.$": "States.Format('[{}] Respaldo no conforme {}', $.severity, $.resource_id)",
+          "body.$": "States.Format('{} Ticket: {}', $.backup.body.data.items[0].summary, $.ticket.body.data.ticket_id)",
+          "idempotency_key.$": "States.Format('notif-bkinv-{}-{}', $.resource_id, $.request_date)"
+        }
+      },
+      "ResultSelector": {"body.$": "$.Payload"},
+      "ResultPath": "$.notification",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.notify_error", "Next": "BuildResultNotNotified"}],
+      "Next": "BuildResult"
+    },
+    "BuildResult": {
+      "Type": "Pass",
+      "Parameters": {
+        "resource_id.$": "$.resource_id",
+        "finding": "NON_COMPLIANT",
+        "severity.$": "$.severity",
+        "ticket_id.$": "$.ticket.body.data.ticket_id",
+        "ticket_duplicate.$": "$.ticket.body.data.duplicate",
+        "notified.$": "$.notification.body.ok",
+        "reason.$": "$.backup.body.data.items[0].reason",
+        "summary.$": "$.backup.body.data.items[0].summary"
+      },
+      "End": true
+    },
+    "BuildResultNotNotified": {
+      "Type": "Pass",
+      "Parameters": {
+        "resource_id.$": "$.resource_id",
+        "finding": "NON_COMPLIANT",
+        "severity.$": "$.severity",
+        "ticket_id.$": "$.ticket.body.data.ticket_id",
+        "ticket_duplicate.$": "$.ticket.body.data.duplicate",
+        "notified": false,
+        "reason.$": "$.backup.body.data.items[0].reason",
+        "summary.$": "$.backup.body.data.items[0].summary"
+      },
+      "End": true
+    },
+    "WorkflowFailed": {
+      "Type": "Fail",
+      "Error": "BackupInvestigationFailed",
+      "Cause": "Fallo no recuperable tras reintentos; revisar el log de la ejecucion en CloudWatch"
+    }
+  }
+}
