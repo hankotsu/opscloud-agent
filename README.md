@@ -22,6 +22,15 @@ Usuario → Orquestador (FastAPI en Lambda) → Bedrock (Converse + tool use)
 
 Más detalle: [docs/01_arquitectura.md](docs/01_arquitectura.md).
 
+## Entregables
+
+| Entregable | Enlace |
+|---|---|
+| Video de presentación (30 min) | https://youtu.be/1JshS8JaclI |
+| Documento final (docx) | [docs/entregables/OpsCloud_Agent_Documento_Final_P3.docx](docs/entregables/OpsCloud_Agent_Documento_Final_P3.docx) |
+| Presentación (pptx) | [docs/entregables/OpsCloud_Agent_Presentacion_P3.pptx](docs/entregables/OpsCloud_Agent_Presentacion_P3.pptx) |
+| Guion del video | [docs/entregables/OpsCloud_Agent_Guion_Video_P3.docx](docs/entregables/OpsCloud_Agent_Guion_Video_P3.docx) |
+| Evidencias (CI/CD, AWS, eval) | [docs/evidencias/](docs/evidencias/) |
 ## Inicio rápido (local, sin AWS)
 
 Requisitos: Python 3.12+ y Ollama. En Windows, usar WSL2 para `make`.
